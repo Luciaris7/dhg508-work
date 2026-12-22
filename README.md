@@ -1,0 +1,27 @@
+# DHG508 · Critical Digital History
+
+**Liu Runze** · Lingnan University · [Course assignments](https://github.com/boan-anbo/dhg508-workspace/tree/main/508-coursework)
+
+[Play Observation Log](https://observation-log-9t9.pages.dev) · [Read the design paper](week11/paper/design-paper.pdf) · [Open the revised game source](week11/code)
+
+The first project asks how to check a witness’s account against a record. The second puts the player in charge of making that record. Both ask what a reader can responsibly conclude from a few lines of evidence.
+
+| Week | Work | Where to start |
+| --- | --- | --- |
+| 01 | Introduction and Git | [Five questions](assignments/week-01/self-introduction.md) · [Questions log](questions.md) |
+| 02 | London’s Titanic placard | [Answer](assignments/week-02/answer.md) · [Image and OCR](projects/titanic-press) |
+| 03 | Mersey archive | [First database and skill](week3) |
+| 04 | Source checking | [Schema, tests and improvement log](week4) |
+| 05 | Archive assistant | [App](week5) · [Model-call record](week5/research/verification.md) |
+| 06 | Following a citation | [Individual project plan and prototype](week6) |
+| 07 | Californian bridge | [Image comparison and Blender study](week7) |
+| 08 | The middle watch | [Historical simulation](week8) · [Screenshots](week8/shots) |
+| 09 | Horror and interface design | [Presentation, notes and research](week9) |
+| 10 | Testing and deployment | [Engineering record and feedback](week10) |
+| 11 | Observation Log | [Game, design paper and post-mortem](week11) |
+
+## Reading the archive
+
+Weeks 1, 2, 6 and 7 are December reconstructions assisted by Codex. The exact Week 6 conversation with Bo remains unverified. The Week 2 answer records the vision method actually used. Weeks 3 and 4 share [one database](week3&4) to preserve the working paths used by Weeks 5 and 8. Their original commits remain in history. Weeks 9–11 retain their own historical descriptions, including changes to the number of endings between presentation and release.
+
+The public play link points to the November course build. For the December changes, extract the repository and open [week11/code](week11/code) locally. See the [revision notes](week11/code/CHANGELOG-1.8.md) for controls and test coverage.
