@@ -1,0 +1,13 @@
+**/.env
+**/.env.*
+**/.dev.vars
+**/.dev.vars.*
+**/.wrangler/
+**/export_credentials.cfg
+**/node_modules/
+**/__pycache__/
+**/*.pyc
+**/.godot/
+**/test-results/
+**/playwright-report/
+**/.DS_Store
