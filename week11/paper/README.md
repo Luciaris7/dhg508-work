@@ -24,7 +24,9 @@ Everything here is generated or compiled from four hand-edited files:
 4. **Download PDF**, save over `design-paper.pdf`; if you edited text there, also
    **Menu → Download → Source** and copy `main.tex` / `references.bib` back.
 
-Those are the steps the course asks for, and they are what produced the PDF here.
+The December revision runs to six pages, including the bibliography. Its PDF was built locally with XeLaTeX and biblatex-chicago. Biber failed to start on this Windows installation. For this build only, the bibliography data were converted from the 11 entries in `references.bib` into a temporary `main.bbl`. No generated bibliography cache is included in the source. A fresh Overleaf or Biber build remains to be checked for line breaks and pagination.
+
+The [November PDF](https://github.com/Luciaris7/dhg508-work/blob/22b041fa6ed2349161af5eb00e61db5860cf91fe/week11/paper/design-paper.pdf) and [original source](https://github.com/Luciaris7/dhg508-work/blob/22b041fa6ed2349161af5eb00e61db5860cf91fe/week11/paper/main.tex) remain in the earlier commit.
 
 ## Locally
 
@@ -40,11 +42,6 @@ xelatex -interaction=nonstopmode main.tex
 xelatex -interaction=nonstopmode main.tex   # 3rd pass resolves figure/table refs
 cp main.pdf design-paper.pdf
 ```
-
-The committed PDF was built exactly this way (TeX Live 2026, XeLaTeX, Biber 2.22):
-7 pages, no overfull boxes, and it embeds the same pair of faces Overleaf would
-pick — Times New Roman for Latin, **Noto Serif CJK SC** for Chinese (subsets, both
-embedded).
 
 On a Windows machine that has the Noto Serif CJK SC OTF files but where XeTeX's
 font enumeration cannot see them yet, pass the directory on the command line:

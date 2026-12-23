@@ -6,7 +6,7 @@
 % On Overleaf: Menu -> Compiler -> XeLaTeX -> Recompile
 % ============================================================================
 
-\documentclass[12pt,a4paper]{article}
+\documentclass[11pt,a4paper]{article}
 
 \usepackage{fontspec}
 \newcommand{\MainLatinFont}{Times New Roman}
@@ -60,68 +60,67 @@
 \large Design Rationale, Evidence Boundaries, and Post-Mortem}
 \author{Liu Runze 刘润泽 (3140631)\\Lingnan University $\cdot$ DHG508 Critical Digital History\\
 \small Live build: \url{https://observation-log-9t9.pages.dev}\\
-\small Repository: \url{https://github.com/Luciaris7/dhg508-workspace}}
-\date{25 November 2026}
+\small Repository: \url{https://github.com/Luciaris7/dhg508-work/tree/main/week11}}
+\date{\small November 2026 release \quad $\cdot$ \quad Revised 23 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 \noindent
-This paper asks how a bureaucratic record, not a monster, can carry a horror
-game. \emph{OBSERVATION LOG} puts the player behind a duty log for seven nights:
-you aim an antenna, sound the lake, plot an object that should not be on the
-star chart, and submit a report on whether the image is anomalous. The question
-is cultural rather than archival. No historical station is reconstructed here;
-what is borrowed from history is the form of the record and the discipline it
-imposes. The paper separates what is documented (\emph{据}) from what is inferred
-(\emph{推断}) and invented (\emph{设}), shows which scholarly work justifies which
-mechanic, and reports what the tests can and cannot prove.
+A station keeper sees an anomaly, reports it, and later finds a different
+answer in the official log. Who can contest the record? In \emph{Observation
+Log}, the player spends seven nights comparing instruments, field notes and
+a form that eventually accepts only one answer. This paper examines how that
+routine produces dread. It traces design decisions to seven games and three
+scholarly works, distinguishes documented features (\emph{据}), interpretations
+(\emph{推断}) and inventions (\emph{设}), and uses two play reports to identify
+the limits of automated verification.
 \end{abstract}
 
-\onehalfspacing
+\setstretch{1.15}
 
 \section{Historical Question and Medium}
 
-My question is what happens to authority when a record has no reader who can
-verify it. A duty log compresses a world into entries: time, instrument, reading,
-signature. Its authority is disciplinary rather than evidential. Nobody checks
-the keeper's log against the lake; they check that the keeper filled it in. So a
-log is a peculiar kind of document: it is at once the most trustworthy account of
-a place and the only account, and the two are not the same thing. What kind of
-horror becomes possible when the thing being recorded is the sole evidence that
-it exists?
+A duty log compresses a night into a date, a reading and a signature. At Site 7
+the institution can check that the keeper filled in the form. It has no one
+beside the keeper who can check the reading against the lake. What gives the
+entry authority when the person who made it can no longer recognise it?
 
-An essay can describe that position. It cannot put a reader in it. The design
-claim of \emph{OBSERVATION LOG} is that only an interactive medium can make the
-player perform the labour that produces the dread, and then show the record
-turning against the person who signed it. The player does the work: four
-recurring tasks, seven times. The report asks a single question, whether the day's
-image shows an anomaly, and accepts one answer. From the sixth night the station
-accepts only \emph{No}; a \emph{Yes} is thanked, re-read, and rewritten. The horror
-is not that the player failed to see something. It is that the player saw it,
-wrote it down, and filed it.
+Consider what happens to a player who answers \emph{Yes} on the first night.
+The question asks whether the image shows an anomaly. At first the player can
+open the log and see the answer they gave. Three consecutive affirmative
+reports trigger a change. Once that threshold is reached, or when day six
+arrives, the log displays earlier affirmative answers as corrected negatives.
+From day six the form also refuses a new \emph{Yes}. The player can compare a
+memory of typing the answer, a clue saved independently in the investigation
+notes, and the institution's version of the same evening.
 
-I should be exact about what is historical here. Birch Lake, Site 7, the
-thirteen-year cycle and the blood-red aurora are invented; the historical material
-is the \emph{form} — the duty log, the period desktop with its self-test strings,
-the report that outranks the observer. The game therefore makes no claim about any
-real station, and this paper makes none either.
+An essay can describe a falsified entry. The game asks the player to produce
+the entry, after doing the work that gives it meaning. Time spent aligning an
+antenna or plotting a light on a chart gives the player a reason to care about
+a change of one word. The source of unease is the gap between what a witness
+can still remember and what a later reader will be able to recover.
+
+Birch Lake, Site 7 and the thirteen-year cycle are fictional. The historical
+question concerns a familiar form of record keeping and its presentation
+through the conventions of an early desktop computer. The game makes no
+claim to reproduce the procedures of any particular observation station.
 
 \section{Sources and Scholarly Conversation}
 
 \paragraph{Primary sources and their limits.}
-The project has no archival primary source, and I will not pretend otherwise. The
-closest thing to a document is the in-game work manual, which I wrote. What I do
-have is seven games that supplied the mechanics: \emph{Iron Lung},
+The strongest primary sources for this design are games. A player can examine
+how each one distributes information or restricts action. The in-game manual
+is an artefact I wrote for the fiction. It cannot establish how a real keeper
+worked. The seven cultural sources are \emph{Iron Lung},
 \emph{I Have No Mouth, and I Must Scream}, \emph{Fears to Fathom},
 \emph{Firewatch}, the Chilla's Art series, \emph{Sally Face} and
 \emph{Silent Hill}.\autocite{ironlung2022,ihavenomouth1995,fearstofathom2021,firewatch2016,chillasart2018,sallyface2016,silenthill1999}
-They are cultural sources rather than evidence: they are where the mechanics come
-from, not what the world was. This has a consequence I have to state plainly: the
-\emph{据} tier in my evidence table is thin and is about form, not events. It
-covers the ephemeris, the Morse alphabet, the period interface and the bilingual
-copy. Everything about the station's meaning is \emph{推断} or \emph{设}.
+For each comparison, I ask what the player knows at the instant of a decision.
+The borrowing is easiest to see when the same kind of uncertainty survives a
+change of instrument. These comparisons can account for my design choices.
+They cannot establish which reactions another player will have.
 
 \paragraph{Threat simulation, and the fear of not being able to see.}
 Kjeldgaard-Christiansen and Clasen argue that horror games invite players to
@@ -131,36 +130,36 @@ limits access to information about the surroundings, which is precisely what let
 a threat approach unnoticed.\autocite[4]{kjeldgaard2019threat} They then describe
 the genre as organised around threat assessment and threat negotiation, and its
 appeal as a safe experience with prototypical fear
-scenarios.\autocite[11]{kjeldgaard2019threat} This is the argument behind mechanic
-one. In \emph{Iron Lung} the player photographs the outside world through a bad
-camera;\autocite{ironlung2022} in my game the camera becomes a star chart, and the
-anomaly is never drawn in the sky. It exists only as a circle whose diameter grows
-from six pixels to one hundred and sixty across seven nights. The player is still
-observing, but the object of observation is a figure that changes between
-evenings, so the fear comes from comparison rather than from an event. Their point
-also supplies my boundary: a safe frame is what makes the simulation bearable, and
-if the frame is too safe the mechanic produces only tedium.
+scenarios.\autocite[11]{kjeldgaard2019threat} In \emph{Iron Lung} the player photographs the outside world
+through a poor camera.\autocite{ironlung2022} At Site 7 the instrument is a star
+chart. On day three a small mark appears at a bearing of 38 degrees. On days four
+to seven it stays on that bearing, growing larger and moving towards the centre.
+The player can open an earlier chart and compare the two marks. What seemed
+like a blemish now has a trajectory. The fear depends on remembering where the
+mark used to be. There is a limit to this design, however. If checking feels too
+safe, the player may see only a series of routine measurements.
 
 \paragraph{Uncanny bodies, and what low fidelity does.}
 Tinwell, Grimshaw and Williams measured how perceived uncanniness varies with a
 virtual character's human-likeness, and found that motion and sound exaggerate the
 uncanny effect and the perceived frightfulness; characters rated as the least
 synchronised were perceived to be the most frightening.\autocite[1]{tinwell2010uncanny}
-I used this for the fifth mechanic. The world renders at 320 by 180 pixels in a
-32-colour palette, so every figure is a silhouette, and the sixth mechanic's
-intruder moves on a frame cycle that does not match its footstep sound. Low
-fidelity is not an aesthetic preference here; it forces the player to complete the
-body. My limit is obvious: their subjects judged humanoid characters on a rating
-scale, and my intruder is a twelve-frame silhouette nobody has rated.
+The encounter in the generator shed gave me a way to ask how far this argument
+travels. On day five the room goes dark. The intruder stays red even as the light
+disappears. Its body rises and falls with each step, while a brief sideways
+tremor runs on a separate clock. The player can recognise a gait without being
+able to anticipate the next movement. This is my interpretation of the study.
+Its participants rated virtual characters. They never saw this silhouette, and
+the study gives me no measure of how frightening my scene is.
 
 \paragraph{The gothic past, returning as a record.}
 Kirkland examines how the gothic tradition operates inside survival horror, and
 identifies four concerns: the intrusion of an eerie otherworld, a fragmented
 narrative form, the sense of the past intruding on the present, and a
-psychoanalytic dimension.\autocite[106]{kirkland2012gothic} That list maps onto
-mechanics three and six more closely than any design advice could. My thirteen-year
-cycle is the past intruding on the present in the most literal way available: the
-archive lists only the three previous keepers, and the fourth is the player. The
+psychoanalytic dimension.\autocite[106]{kirkland2012gothic} The archive gives the past a
+regular interval. Three keepers appear in records thirteen years apart. Once
+players notice the dates, they can work out whose name belongs in the fourth
+slot before the game tells them. The
 fragmented form becomes a document that rewrites itself after submission, which is
 my answer to a problem Kirkland raises but does not solve for a game designer: a
 fragmented narrative usually fragments the plot, and I wanted the fragmentation to
@@ -169,21 +168,21 @@ sit inside an object the player trusts.
 \paragraph{The gap I am working in.}
 Taken together these three works explain why uncertainty is tolerable in a safe
 frame, how a low-fidelity body becomes frightening, and how a gothic past returns
-in playable form. None of them is about paperwork. The contribution I claim is
-narrow: to move the site of horror from the thing seen to the act of recording
-it, and to make the player's compliance, not their courage, the variable that
-decides the ending.
+in playable form. None of them is about paperwork. At Site 7 the player does the work of a witness
+and then sees that work altered. The investigation notes matter because they
+let the player challenge the log with a record made before the correction.
+Keeping those clues can also change which route home is available.
 
 \section{Architecture and Boundaries}
 
 \paragraph{Data and logic.}
-There is no server, no account and no network call at runtime. Astronomical data
+After the assets load, play runs locally without an account or model calls. Astronomical data
 is precomputed and shipped: a truncated VSOP87 series for the planets (20 KB of
 JSON), one lunar longitude and distance sample per day from 1980 to 2120 (412 KB
 of binary), and a table of thirty-six reference dates used by the accuracy test.
-GDScript evaluates the series at the player's calendar date, so the sky in the star
-chart is the real sky of the evening they play. Story state is one small JSON file
-in the browser's IndexedDB; a single decision function decides the ending.
+GDScript evaluates the series at the in-game date. The first evening follows the player's
+calendar. Later evenings advance one day per shift. Story state is one small JSON file
+in the browser's IndexedDB; \texttt{G.can\_escape()} tests eligibility for the road exit.
 
 \paragraph{Rendering.}
 Every view is its own sub-viewport so that the pixel art and the shaders never
@@ -239,19 +238,16 @@ row names the file that would falsify it.
 \section{Verification and Playtesting}
 
 \paragraph{What the four gates check.}
-The gates are layered so that the cheapest failure happens first. A static check
-over 62 source files validates \texttt{res://} references, JSON, the web export
-preset and accidental leaks of local paths and keys; re-running it on 24 November
-2026 gives 52 of 52 checks passing. A unit layer of 33 assertions covers the canon
-constants, bilingual key parity, the audio bus layout and the contents of the
-build directory. A headless Godot layer of roughly eight to twelve minutes runs the
-ephemeris against the thirty-six reference dates (maximum error 0.006 degrees
-against a 0.1 degree threshold), three complete playthroughs that assert at every
-beat (277, 270 and 296 assertions), a forced-walk regression over six frame
-intervals, and the ending, menu and dream scenes. A Playwright layer runs four
-cases against the built site and against the live URL: no console errors, no 404s,
-a real WebAssembly module, and a phone-sized viewport without clipping; all four
-passed against the deployed build on 25 November 2026.\autocite{obslog2026live}
+Of the 52 static checks run on 24 November 2026, all passed. They covered
+resource paths, JSON files, export settings and possible leaks of keys and local
+paths across 62 source files. The 33 unit tests checked story constants,
+translation keys, audio routing and build contents. The Godot suite compared
+planet positions on 36 dates. The largest error was 0.006 degrees against a
+tolerance of 0.1 degrees. Three full playthroughs made 277, 270 and 296
+assertions. Other scenes tested forced movement at six frame intervals, menus,
+dreams and endings. On 25 November 2026 all four Playwright cases passed on
+the deployed build. They checked startup errors, WebAssembly delivery, response
+to keyboard input and clipping at phone width.\autocite{obslog2026live}
 
 \paragraph{Two testers outside the build.}
 The build was written by AI agents; both testers below are outside it. Tester A
@@ -259,7 +255,7 @@ was a friend who played without knowing the setting and returned a written repor
 on 17 November 2026 with six concrete items; I relayed it into
 \texttt{docs/plan.md}. Five of the six changed the build: a prompt to exit the
 ridge view, rewritten text in the boat-dock locker and in the sealed record, the
-archive cut from an open list to exactly three prior cycles (1987, 2000, 2013) with
+archive cut from an open list to three prior cycles (1987, 2000 and 2013 for a 2026 start) with
 the Morse number re-derived, and the bed made usable on any night, which opened
 the UFO ending. The date change is the one I can guard mechanically: the number is
 now computed, so \texttt{tests/ending\_test.gd} fails if a constant is ever
@@ -274,22 +270,23 @@ assertions in \texttt{tests/unit/audio.test.mjs} now pin the layout, the bus nam
 and the send relationships.
 
 \paragraph{What the tests cannot do.}
-Every gate above proves internal consistency: the clues do not drift, the
-thresholds hold, both languages say the same thing, the ephemeris does not decay.
-None of them measures whether the second night is frightening. The playthrough
-assertions are the strongest evidence I have, and they are evidence about
-correctness, not about effect.
+The tests compare language keys, numerical thresholds and expected states.
+Two strings with the same key can mean different things.
+A successful playthrough shows that the player can reach the lake. It
+cannot tell me whether the player feels compelled to go there. A useful next
+study would ask players when they first notice the rewritten entry, then ask
+them to reconstruct the original answer without reopening the notes.
 
 \section{Post-Mortem}
 
 \begin{enumerate}
-  \item \textbf{What worked.} Three things earned their cost. The layered gate
-  caught a broken resource path in under a second instead of after a twelve-minute
-  playthrough. Generating every asset from a script meant a palette change
-  regenerated the art, the fonts and the distortion typefaces together, with no
-  hand-editing of images. And reducing the endings to one function,
-  \texttt{G.can\_escape()}, meant the three routes could be asserted rather than
-  described.
+  \item \textbf{What worked.} A broken resource path surfaced during a static check in under a second.
+Checking it at the end of a playthrough would have cost several minutes.
+The most useful design test was a pair of nearly identical saves. With seven
+clues and the sealed record open, the road leads back. With eight clues and
+the same record open, the player can leave. Keeping that condition in
+\texttt{G.can\_escape()} made the exact difference visible. A separate encounter
+on the fifth day determines the assimilation route.
 
   \item \textbf{What failed.} The reporting arc was backwards for most of the
   build: I had the station demanding \emph{Yes}, which inverts the whole point,
@@ -299,14 +296,13 @@ correctness, not about effect.
   and overshot its target; it is fixed with \texttt{move\_toward} and guarded by
   24 motion cases. Two smaller failures are worth naming because they were silent:
   a red-text call referenced a copy key that did not exist, and the lookup returned
-  an empty string, so a door opened onto nothing; and the canon document still says
-  the good ending needs all ten clues while the code requires eight, which is
-  exactly the kind of drift a table cannot catch and a test can.
+  an empty string, so a door opened onto nothing; and an earlier section of the design notes
+  still listed ten required clues. Section 0 of the revised notes and the
+  executable test both give the threshold as eight.
 
   \item \textbf{What changed.} The scope moved from three survey points with a
   5000-point key in the desktop game to two points and a 2000-point target,
-  because a 5000-point threshold made the key unreachable and an unreachable clue
-  is a bug wearing a mystery's clothes. The eyes came out of every scene and
+  because players could not reach the original threshold. The eyes came out of every scene and
   ending illustration. The antenna moved to a hilltop with a separate scene,
   because standing next to your own antenna was not plausible. And the god stopped
   being explained: what is deliberately left unknown is now wider than what is
@@ -317,15 +313,16 @@ correctness, not about effect.
   game but not play it; the first load is about 38 MB. The second tester's material
   is one written report rather than a recorded session, which is thinner evidence
   than I would like. The build used Claude Opus 5.5, GLM 5.3 Flash, DeepSeek V4.1
-  Flash and ChatGPT 6.1 Sol across different passes. The division of labour is the
-  part worth recording: the AI wrote code and drafts quickly and consistently, and
-  every design decision, every rejection and every line of canon came from the
-  humans. Where the AI filled a gap itself, the gap is still listed in
-  \texttt{docs/DESIGN.md} as pending review rather than quietly closed.
+  Flash and ChatGPT 6.1 Sol across different passes. I used the assistants to draft code,
+  generate test cases and organise the design notes. The written play reports
+  led to changes the tests had missed, particularly the reversal of the answer
+  demanded by the station. Codex assisted with the December verification,
+  editing and layout of this account of the November release.
 \end{enumerate}
 
 \singlespacing
 \small
+\renewcommand*{\bibfont}{\normalfont\small\raggedright}
 \printbibliography[title={Bibliography}]
 
 \end{document}

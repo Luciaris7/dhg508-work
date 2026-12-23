@@ -2,7 +2,7 @@
 
 **Liu Runze** · Lingnan University · [Course assignments](https://github.com/boan-anbo/dhg508-workspace/tree/main/508-coursework)
 
-[Play Observation Log](https://observation-log-9t9.pages.dev) · [Read the design paper](week11/paper/design-paper.pdf) · [Open the revised game source](week11/code)
+[Play Observation Log](https://observation-log-9t9.pages.dev) · [Read the six-page design paper](week11/paper/design-paper.pdf) · [Open the revised game source](week11/code)
 
 The first project asks how to check a witness’s account against a record. The second puts the player in charge of making that record. Both ask what a reader can responsibly conclude from a few lines of evidence.
 
@@ -24,4 +24,4 @@ The first project asks how to check a witness’s account against a record. The 
 
 Weeks 1, 2, 6 and 7 are December reconstructions assisted by Codex. The exact Week 6 conversation with Bo remains unverified. The Week 2 answer records the vision method actually used. Weeks 3 and 4 share [one database](week3&4) to preserve the working paths used by Weeks 5 and 8. Their original commits remain in history. Weeks 9–11 retain their own historical descriptions, including changes to the number of endings between presentation and release.
 
-The public play link points to the November course build. For the December changes, extract the repository and open [week11/code](week11/code) locally. See the [revision notes](week11/code/CHANGELOG-1.8.md) for controls and test coverage.
+The public link was used for the November course build. The December v1.8 export passed all four local browser checks. For the December changes, extract the repository and open [week11/code](week11/code) locally. See the [revision notes](week11/code/CHANGELOG-1.8.md) for controls and test coverage.

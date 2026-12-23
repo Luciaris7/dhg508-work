@@ -62,7 +62,7 @@ npx playwright test
 | [`docs/user-feedback.md`](docs/user-feedback.md) | 反馈 → 修复 → 回归测试记录（内部 QA 已填，朋友实测待填） |
 | [`docs/audio-diagnosis.md`](docs/audio-diagnosis.md) | 「网页版没声音」的完整排查与修复记录 |
 | [`opencode.json`](opencode.json) | `@playwright/mcp` 配置：agent 自己读 DOM/控制台/截图 |
-| [`AGENTS.md`](AGENTS.md) | 给 agent/接手指南：命令、约定、三个必踩坑 |
+| [`AGENTS.md`](docs/agent-guide-week10.md) | 给 agent/接手指南：命令、约定、三个必踩坑 |
 | [`questions.md`](questions.md) | 未决问题与已知限制 |
 
 ## 怎么玩

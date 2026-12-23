@@ -52,5 +52,5 @@ for r in rows:
     lines.append(f"  {cells} \\\\")
 lines.extend([r"  \bottomrule", r"\end{tabular}", ""])
 
-OUT.write_text("\n".join(lines), encoding="utf-8")
+OUT.write_bytes("\n".join(lines).encode("utf-8"))
 print(f"Wrote {OUT} ({len(rows)} rows from {SRC})")

@@ -12,7 +12,7 @@ What happens to testimony when an observer has to reduce an entire night to a ye
 | Paper | [XeLaTeX source](paper/main.tex) · [Bibliography](paper/references.bib) · [Build notes](paper/README.md) |
 | Playable revision | [Godot source](code) · [Tests](code/tests) · [Changes and verification](code/CHANGELOG-1.8.md) |
 
-The paper and feedback describe the November build. The source in this directory includes a subsequent December revision for save recovery, the pause menu and investigation notes. It keeps the original narrative and release URL separate. The original PDF is seven pages including references.
+The paper and feedback describe the November build. The source in this directory includes a subsequent December revision for save recovery, the pause menu and investigation notes. It keeps the original narrative and release URL separate. The [revised paper](paper/design-paper.pdf) has six pages including references. The [November PDF](https://github.com/Luciaris7/dhg508-work/blob/22b041fa6ed2349161af5eb00e61db5860cf91fe/week11/paper/design-paper.pdf) preserves the original seven pages.
 
 ## Run and verify
 
@@ -28,5 +28,7 @@ npm run build:web
 npm run test:unit
 npm run test:e2e
 ```
+
+The four browser checks passed on a local v1.8 export using Chrome for Testing 140. Set `PW_BROWSER_PATH` to the browser executable to repeat that run, or leave it unset for the default Edge channel. The 390 × 844 check emulates a phone viewport on a desktop browser.
 
 For a local browser session use `npm run serve` after building and open http://127.0.0.1:8788. Controls are A/D to move, E to interact, Esc for the menu. The game uses sound and flashing imagery. Reduced effects are available in settings.

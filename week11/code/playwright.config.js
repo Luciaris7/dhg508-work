@@ -12,10 +12,11 @@ module.exports = defineConfig({
   use: {
     baseURL,
     // Edge ships with Windows. Set PW_CHANNEL=chromium after `npx playwright install chromium`.
-    channel: process.env.PW_CHANNEL || 'msedge',
+    channel: process.env.PW_BROWSER_PATH ? undefined : (process.env.PW_CHANNEL || 'msedge'),
     headless: true,
     viewport: { width: 1280, height: 720 },
     launchOptions: {
+      executablePath: process.env.PW_BROWSER_PATH || undefined,
       args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'],
     },
   },
