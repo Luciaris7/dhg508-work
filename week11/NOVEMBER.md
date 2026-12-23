@@ -10,7 +10,7 @@ are required to fill in.
 
 | | |
 | --- | --- |
-| **Play it** | <https://observation-log-9t9.pages.dev> (keyboard; desktop browser) |
+| **Play the November build** | <https://5a5535a1.observation-log-9t9.pages.dev> (desktop browser with keyboard) |
 | **Design paper** | [`paper/design-paper.pdf`](paper/design-paper.pdf) · source [`paper/main.tex`](paper/main.tex) |
 | **Evidence table** | [`paper/evidence.csv`](paper/evidence.csv) → [`paper/evidence-table.tex`](paper/evidence-table.tex) |
 | **Game source** | [`code/`](code/) — the whole Godot project, plus its own docs and tests |

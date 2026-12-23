@@ -9,7 +9,9 @@
 
 ## 在线试玩（Web / Cloudflare Pages）
 
-**课程原版（v1.7）：<https://observation-log-9t9.pages.dev>**（手机能打开，但游戏是键盘操作，请用电脑浏览器）
+**[在线试玩 v1.8](https://observation-log-9t9.pages.dev)** · [11 月课程版 v1.7](https://5a5535a1.observation-log-9t9.pages.dev)
+
+请用电脑键盘操作。若要接着原存档玩，请使用之前的浏览器和原网址。
 
 重新部署：
 

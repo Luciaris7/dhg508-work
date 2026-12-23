@@ -50,16 +50,26 @@ test('the deployed game boots with no console, network or engine errors', async 
   await page.screenshot({ path: 'test-results/boot.png' });
 });
 
-test('the wasm is served as a real WebAssembly module', async ({ request }) => {
-  // Pages caps a single *stored* asset at 25 MiB, so the wasm ships gzipped and
-  // the worker inflates it; what the engine receives must be plain wasm bytes.
-  const res = await request.get('/index.wasm');
-  expect(res.status()).toBe(200);
-  expect(res.headers()['content-type']).toContain('application/wasm');
-
-  const body = await res.body();
-  expect(body.slice(0, 4).toString('latin1'), 'wasm magic word').toBe('\0asm');
-  expect(body.length).toBeGreaterThan(20 * 1024 * 1024);
+test('the wasm is served as a real WebAssembly module', async ({ page }) => {
+  // Open a small same-origin asset so the shell does not also start the engine.
+  // Validate in the browser to avoid exporting a 38 MiB body from its inspector cache.
+  await page.goto('/index.icon.png', { waitUntil: 'domcontentloaded' });
+  const wasm = await page.evaluate(async () => {
+    const response = await fetch('/index.wasm', { cache: 'no-store' });
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    return {
+      status: response.status,
+      type: response.headers.get('content-type'),
+      size: bytes.length,
+      magic: Array.from(bytes.slice(0, 4)),
+      valid: WebAssembly.validate(bytes),
+    };
+  });
+  expect(wasm.status).toBe(200);
+  expect(wasm.type).toContain('application/wasm');
+  expect(wasm.magic, 'wasm magic word').toEqual([0, 97, 115, 109]);
+  expect(wasm.size).toBeGreaterThan(20 * 1024 * 1024);
+  expect(wasm.valid).toBe(true);
 });
 
 test('the game renders and reacts to input', async ({ page }) => {
