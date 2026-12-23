@@ -7,8 +7,7 @@
 
 未读过的搜索结果只是线索；只有读过的段落才是发现。
 
-检索途径：**OpenAlex works API**（`https://api.openalex.org/works`）。三篇文献都是
-**开放获取**，我读了作者存放的预印本／接受稿，并下载到 `sources/raw/`。
+检索途径：**OpenAlex works API**（`https://api.openalex.org/works`）。前两篇的阅读记录分别对应预印本与接受稿。Kirkland 仅查到第 106 页摘要。下文的 `sources/raw/` 是当时工作区的下载路径，公开仓库用 DOI 和机构库链接指向来源。
 
 ---
 
@@ -36,12 +35,12 @@
 
 ---
 
-## 二、三篇游戏研究（分析工具，全部已读）
+## 二、三篇游戏研究（两篇全文，一篇摘要）
 
 ### Kjeldgaard-Christiansen, Jens, and Mathias Clasen. "Threat Simulation in Virtual Limbo: An Evolutionary Approach to Horror Video Games." *Journal of Gaming and Virtual Worlds* 11, no. 2 (2019). DOI [10.1386/jgvw.11.2.119_1](https://doi.org/10.1386/jgvw.11.2.119_1).
 
 **已读**：作者存放于 Aarhus University 的预印本全文（33 页），已下载到
-`sources/raw/threat_limbo.pdf`。
+`sources/raw/threat_limbo.pdf`。[Aarhus 机构库预印本](https://pure.au.dk/ws/files/167515165/Threat_simulation_in_virtual_limbo_preprint.pdf)
 
 **可引用段落：**
 
@@ -62,7 +61,7 @@
 ### Tinwell, Angela, Mark Grimshaw, and Andrew Williams. "Uncanny Behaviour in Survival Horror Games." *Journal of Gaming and Virtual Worlds* 2, no. 1 (2010): 3–25. DOI [10.1386/jgvw.2.1.3_1](https://doi.org/10.1386/jgvw.2.1.3_1).
 
 **已读**：University of Bolton 机构库的接受稿全文（40 页），已下载到
-`sources/raw/uncanny_survival.pdf`。
+`sources/raw/uncanny_survival.pdf`。[出版社摘要](https://intellectdiscover.com/content/journals/10.1386/jgvw.2.1.3_1)
 
 **可引用段落：**
 
@@ -72,7 +71,7 @@
   synchronized were perceived to be **the most frightening**」。
 - **摘要（同页）**：作者据此提出可用于设计、以提升恐怖游戏恐惧感的初步假设。
 
-**接在我的哪条机制上**：⑤ 低画质恐怖谷——动作与声音不协调会放大诡异感。
+**与机制⑤的关系。** 研究对象是虚拟角色的动作与声音。把这个结果用于像素场景是设计假设。论文没有直接测试低分辨率画面。
 
 ### Kirkland, Ewan. "Gothic Videogames, Survival Horror, and the *Silent Hill* Series." *Gothic Studies* 14, no. 2 (2012): 106–122. DOI [10.7227/gs.14.2.8](https://doi.org/10.7227/gs.14.2.8).
 

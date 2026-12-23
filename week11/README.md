@@ -32,3 +32,5 @@ npm run test:e2e
 All four Playwright checks passed locally and at the production URL in Chrome for Testing 140 on 23 December 2026. The WebAssembly test reads and validates the module in the browser. It checks the HTTP status, MIME type, first four bytes and size before validating the binary. The production HTML, JavaScript and game pack matched the local export by SHA-256. Set `PW_BROWSER_PATH` to the browser executable to repeat that run, or leave it unset for the default Edge channel. The 390 × 844 check emulates a phone viewport on a desktop browser.
 
 For a local browser session use `npm run serve` after building and open http://127.0.0.1:8788. Controls are A/D to move, E to interact, Esc for the menu. The game uses sound and flashing imagery. Reduced effects are available in settings.
+
+[Open questions](questions.md) · [Check the evidence rows, references and slide assets](../check_coursework.cjs) with `node check_coursework.cjs` from the repository root.

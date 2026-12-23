@@ -16,7 +16,9 @@ The object is the starboard watch station of the *SS Californian*, around 00:20 
 
 [Blender model](../week8/scene/renders/bridge.blend) · [GLB](../week8/scene/renders/bridge.glb) · [Exterior](../week8/scene/renders/still_exterior.jpg) · [Chart room](../week8/scene/renders/still_chart_room.jpg) · [Model code](../week8/scene/build_bridge.py) · [Simulation screenshot](../week8/shots/01-opening.jpg)
 
-The [Week 8 simulation](../week8/README.md) uses panoramas and hotspot directions rendered from this scene. It does not load the GLB at runtime. The new study uses the same geometry with an independent eye-level camera and explicit light positions.
+[Enter the Week 8 scene](https://rawcdn.githack.com/Luciaris7/dhg508-work/e7a9c21787cb7c127a9a885c6a30e7b1e1221740/week8/play.html) · [Inspect the simulation](../week8/README.md)
+
+The simulation uses panoramas and hotspot directions rendered from this scene. It does not load the GLB at runtime. The new study uses the same geometry with an independent eye-level camera and explicit light positions.
 
 ## Reproduction and cost
 

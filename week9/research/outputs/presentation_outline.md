@@ -32,7 +32,7 @@
 |---|---|---|---|
 | **Kirkland**〈Gothic Videogames, Survival Horror, and the *Silent Hill* Series〉*Gothic Studies* 14:2 (2012), 106–122 | 哥特传统（异世界侵入、碎裂叙事、过去侵入现在）在生存恐怖游戏里被改写成可玩形式 | ③ 日常的异常 · ⑥ 内在的恐怖 | **已读摘要**（第 106 页）；正文付费墙 |
 | **Kjeldgaard-Christiansen & Clasen**〈Threat Simulation in Virtual Limbo〉*JGVW* 11:2 (2019) | 恐怖游戏是有安全边界的威胁模拟；怕黑是因为黑暗限制了信息 | ① 低信息 · ② 不可逃脱 | **已读全文**（预印本；摘要、第 4、11 页） |
-| **Tinwell, Grimshaw & Williams**〈Uncanny Behaviour in Survival Horror Games〉*JGVW* 2:1 (2010), 3–25 | 动作与声音的不协调放大诡异感；最不同步的角色最可怕 | ⑤ 低画质恐怖谷 | **已读全文**（接受稿；摘要第 1 页） |
+| **Tinwell, Grimshaw & Williams**〈Uncanny Behaviour in Survival Horror Games〉*JGVW* 2:1 (2010), 3–25 | 动作与声音的不协调放大诡异感；最不同步的角色最可怕 | ⑤ 声画错位的设计假设（像素尺寸未在该文中测试） | **已读全文**（接受稿；摘要第 1 页） |
 
 ---
 
@@ -65,7 +65,7 @@ Chilla's Art 让你在店里打工——日常是背景，恐怖是插进来的�
 | 7:45–8:25 | 我的贡献 | 11 |
 | 8:25–9:10 | 技术栈 | 12 |
 | 9:10–9:40 | 收尾 + 两件未完成 | 13 |
-## 五、上台必须说清楚的三件事
+## 五、上台必须说清楚的四件事
 
 1. **两处是直接移植，不是"受影响"**：铁肺的拍照→星图；Sally Face 的 GameBoy→桌面小游戏。
 2. **文献不是灵感来源，是分析工具。** 这句话要在一开场就说明白。
@@ -89,5 +89,5 @@ Chilla's Art 让你在店里打工——日常是背景，恐怖是插进来的�
 ## 七、排练
 
 - 讲者模式：`http://localhost:3030/#/presenter/`，有计时器与下一页预览。
-- 练到 9 分 30 秒，留 30 秒缓冲。
+- 按上表练到 9 分 40 秒，留 20 秒缓冲。
 - 现场演示失败就直接切截图，不要当场调试。

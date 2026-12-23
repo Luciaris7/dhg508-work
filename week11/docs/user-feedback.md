@@ -17,7 +17,7 @@ requests under "user's own words". It is her document.
 
 | Her point | What changed | Regression test |
 | --- | --- | --- |
-| No prompt to leave the ridge cut-scene | "click to exit" prompt at the ridge railing; closes on click / E / Esc and returns when you come back | asserted in `tests/playthrough.gd` |
+| No prompt to leave the ridge cut-scene | "click to exit" prompt at the ridge railing; closes on click / E / Esc and returns when you come back | [Click, Esc and re-entry](../code/tests/playthrough.gd#L341-L356) are covered. Prompt visibility still needs a reader. |
 | Boat-dock locker text should name the trap | text replaced; the bracketed keywords render as equal-length gibberish so the hint stays a puzzle | `tests/playthrough.gd` locker branch |
 | The sealed record should be Joseph's own account | replaced with the 2013 keeper's statement (thirteen years, the tampered truck, the spare parts in the dock) | `tests/ending_test.gd` |
 | Keep only three prior dates (2013 / 2000 / 1987) — "we are the fourth"; the archive is from thirteen years ago; the Morse number must follow | archive lists exactly three cycles; the sealed number is **derived** (13 years before this cycle's day 7 + 23:40) instead of hardcoded | `tests/ending_test.gd` derivation + save round-trip |
@@ -33,8 +33,8 @@ items:
 
 | Their point | What changed | Regression test |
 | --- | --- | --- |
-| The Yes/No semantics are inverted: the station wants **No**, and a **Yes** gets rewritten | the whole reporting arc was reversed — No is thanked, Yes is re-read and rewritten, and from Day 6 only No is accepted | `tests/unit/canon.test.mjs`, `tests/ending_test.gd` |
-| Day 7 guidance is unclear | the forced walk accumulated position by speed and could overshoot and wedge forever; replaced with `move_toward` | `tests/motion_test.gd`, 24 cases across six frame intervals |
+| The Yes/No semantics are inverted: the station wants **No**, and a **Yes** gets rewritten | the whole reporting arc was reversed — No is thanked, Yes is re-read and rewritten, and from Day 6 only No is accepted | [Day 6 onward, submit Yes then No](../code/tests/playthrough.gd#L416-L428). This checks forced acceptance, not every earlier rewrite. |
+| Day 7 guidance is unclear | the forced walk accumulated position by speed and could overshoot and wedge forever; replaced with `move_toward` | [Motion test](../code/tests/motion_test.gd), 24 cases across six frame intervals |
 | Remove every "eye" motif, including the ending illustrations | all removed; the church redrawn front-on with a single central tower | visual review only — no assertion (known gap) |
 | "Make it almost impossible to score 5000" | HOMEWARD retargeted to 2000 points; the 5000 line deleted | `tools/sim_minigame.py` balance simulation |
 

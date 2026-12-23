@@ -2,6 +2,8 @@
 
 **Liu Runze** · Lingnan University · [Course assignments](https://github.com/boan-anbo/dhg508-workspace/tree/main/508-coursework)
 
+**[第 8 周 · 点击进入 3D 场景 / Enter the Californian watch](https://rawcdn.githack.com/Luciaris7/dhg508-work/e7a9c21787cb7c127a9a885c6a30e7b1e1221740/week8/play.html)** · [How to play](week8) · [Weekly requirements and evidence](COURSEWORK.md)
+
 [Play Observation Log v1.8](https://observation-log-9t9.pages.dev) · [Read the six-page design paper](week11/paper/design-paper.pdf) · [Open the revised game source](week11/code)
 
 The first project asks how to check a witness’s account against a record. The second puts the player in charge of making that record. Both ask what a reader can responsibly conclude from a few lines of evidence.
@@ -15,9 +17,9 @@ The first project asks how to check a witness’s account against a record. The 
 | 05 | Archive assistant | [App](week5) · [Model-call record](week5/research/verification.md) |
 | 06 | Following a citation | [Individual project plan and prototype](week6) |
 | 07 | Californian bridge | [Image comparison and Blender study](week7) |
-| 08 | The middle watch | [Historical simulation](week8) · [Screenshots](week8/shots) |
+| 08 | The middle watch | [Enter the scene](https://rawcdn.githack.com/Luciaris7/dhg508-work/e7a9c21787cb7c127a9a885c6a30e7b1e1221740/week8/play.html) · [Historical simulation](week8) · [Screenshots](week8/shots) |
 | 09 | Horror and interface design | [Presentation, notes and research](week9) |
-| 10 | Testing and deployment | [Engineering record and feedback](week10) |
+| 10 | Testing and deployment | [Engineering record](week10) · [Tester reports and fixes](week11/docs/user-feedback.md) |
 | 11 | Observation Log | [Game, design paper and post-mortem](week11) |
 
 ## Reading the archive

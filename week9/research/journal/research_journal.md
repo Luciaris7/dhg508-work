@@ -7,6 +7,16 @@
 
 ---
 
+## 2026-12-23 · 资料复核（Codex 补记）
+
+十一月记录列出了 OpenAlex 检索式。此次另用网页搜索核查三个来源，检索式和结果如下。原始讲稿与 PDF 保留当时的项目状态。
+
+| 检索词 | 可核查的内容 | 对设计的限制 |
+| --- | --- | --- |
+| `"Threat Simulation in Virtual Limbo" Clasen site:pure.au.dk` | [Aarhus 预印本](https://pure.au.dk/ws/files/167515165/Threat_simulation_in_virtual_limbo_preprint.pdf#page=2)，第 2 页摘要 | 不确定性与风险构成提问的起点。每天绘制星图是一项需要玩家主动完成的工作。 |
+| `"Uncanny behaviour in survival horror games" Tinwell Grimshaw Williams sound DOI abstract` | [Intellect 摘要](https://intellectdiscover.com/content/journals/10.1386/jgvw.2.1.3_1)，接受稿第 1 页 | 实验涉及人物的声音和动作同步。已把设计文档 §4.2 中对低分辨率的推论改为待测试的假设。 |
+| `Kirkland Gothic Videogames Survival Horror Silent Hill Series 2012 abstract gothic fragmentation invasion past 106 DOI` | [期刊记录](https://doi.org/10.7227/GS.14.2.8)，第 106 页摘要 | 对旧档案如何进入当下任务的分析属于本项目的解读。未核验全文。 |
+
 ## 2026-11-04 · 把文献真正读到手
 
 **问题 / 想法。** 上一版三篇里有两篇是"线索"（Costikyan、Stobbart），都闭源。老师要我
