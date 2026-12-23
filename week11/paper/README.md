@@ -16,15 +16,15 @@ Everything here is generated or compiled from four hand-edited files:
 | `schematic.png` | **no** | generated — `python ../docs/make_schematic.py` |
 | `design-paper.pdf` | **no** | compiled |
 
-## On Overleaf
+## Overleaf build verified on 23 December 2026
 
-1. **New Project → Upload Project** and upload a zip of this folder.
-2. **Menu → Compiler → XeLaTeX**.
-3. **Recompile** — Biber runs automatically, then twice more for the page refs.
-4. **Download PDF**, save over `design-paper.pdf`; if you edited text there, also
-   **Menu → Download → Source** and copy `main.tex` / `references.bib` back.
+The committed [six-page PDF](design-paper.pdf) was downloaded from Overleaf after compiling `main.tex` with XeLaTeX on TeX Live 2026. The upload contained the six source files listed below. Overleaf generated the bibliography from `references.bib`. The PDF contains the schematic, ten evidence rows, eight notes and eleven bibliography entries.
 
-The December revision runs to six pages, including the bibliography. Its PDF was built locally with XeLaTeX and biblatex-chicago. Biber failed to start on this Windows installation. For this build only, the bibliography data were converted from the 11 entries in `references.bib` into a temporary `main.bbl`. No generated bibliography cache is included in the source. A fresh Overleaf or Biber build remains to be checked for line breaks and pagination.
+1. Zip `main.tex`, `references.bib`, `schematic.png`, `evidence.csv`, `evidence-table.tex` and `make_evidence_table.py` at the archive root.
+2. In Overleaf, create a project from the ZIP file. Choose `main.tex` as the main document and **XeLaTeX** as the compiler in Settings.
+3. Recompile. The first XeLaTeX run reached the free account's time limit. A second run with the cache intact produced the PDF.
+4. Check the Chinese characters on pages 1 and 4 and the bibliography on page 6. The log reported three font warnings for CJK italic and monospaced variants and their fallback. The characters are legible in the downloaded copy.
+5. Use **Download PDF** and save the output as `design-paper.pdf`. Keep any online source edits in sync with this directory.
 
 The [November PDF](https://github.com/Luciaris7/dhg508-work/blob/22b041fa6ed2349161af5eb00e61db5860cf91fe/week11/paper/design-paper.pdf) and [original source](https://github.com/Luciaris7/dhg508-work/blob/22b041fa6ed2349161af5eb00e61db5860cf91fe/week11/paper/main.tex) remain in the earlier commit.
 
