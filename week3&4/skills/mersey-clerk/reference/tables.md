@@ -22,7 +22,7 @@
 回答的事实一律以本表为准。
 
 ## event_people（事件—人物，61 行）
-`event_id → events.id`、`person_id → people.id`、`role`、`note`。
+`event_id → events.id`、`person_id → people.id`、`role`、`source_id → sources.id`、`locator`、`note`。
 问「某人做了什么」时把 events 与 people 连起来查。
 
 ## images（图片登记，6 行）
@@ -31,10 +31,10 @@
 `source_id → sources.id`、`locator`、`note`。引用图片用 `[img id]`。
 
 ## image_events（图片—事件，13 行）
-`image_id → images.id`、`event_id → events.id`、`note`。
+`image_id → images.id`、`event_id → events.id`、`source_id → sources.id`、`locator`、`note`。
 
 ## 视图 v_events_full
 把 `events` 与 `sources.code`、`places.name_normalized` 连成一张宽表，
 适合快速查看与导出 `records.json`。
 
-外键共 7 条，`PRAGMA foreign_keys=ON`；`code/validate_db.py` 会检查引文与完整性。
+[外键共 11 条](../../../research/database-design.md)，`PRAGMA foreign_keys=ON`；`code/validate_db.py` 会检查引文与完整性。

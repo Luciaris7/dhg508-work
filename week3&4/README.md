@@ -22,7 +22,7 @@
 
 ## 数据库（7 表，223 行）
 
-关系型，9 条外键，`PRAGMA foreign_keys=ON`：
+关系型，11 条外键（包括两张关联表各自的来源外键），`PRAGMA foreign_keys=ON`：
 
 ```
 sources ─┬─< places ──────< events >────── people ──< event_people
@@ -31,7 +31,7 @@ sources ─┬─< places ──────< events >────── people 
          └─< images ──< image_events >── events
 ```
 
-- 每张表都有 `source_id + locator`（出处）与 `note`（存疑）。
+- 六张业务表用 `source_id + locator` 标明出处。`sources` 自身以 `code` 和 `local_path` 或 `url` 标识材料。七张表都保留 `note`。
 - 日期/人名/地名都保留 `*_original` 原词，并有 `*_conversion` 记转换规则。
 - `events.quote` 存一段能在原文逐字命中的引文，自动校验。
 - 详见 `research/database-design.md`。

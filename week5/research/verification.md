@@ -225,7 +225,9 @@ Authorization: Bearer sk-fake-key-for-testing-only-000000
 两步流水线与守卫、引证核对全部用真数据跑通（A–E 段），
 以及**有效密钥下的完整两步问答**（2026-10-06 补验）。
 
-## 顺带修正的一处 Week 3 不一致
+## 当时对 Week 3 外键数的记录
+
+> **2026-12-23 更正**　下面保留十月的核查过程。当时把 7 改成 9 仍然少算了两条。`event_people.source_id` 和 `image_events.source_id` 均引用 `sources.id`。数据库和建库脚本共有 [11 条外键](../../week3&4/research/database-design.md)。
 
 Week 3 的 `skills/mersey-clerk/reference/tables.md` 写"外键共 **7** 条"，
 而 `research/database-design.md` 与建库脚本 `code/build_db.py` 里都是 **9** 条

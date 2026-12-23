@@ -16,5 +16,5 @@
    异名照实保留（船长排印作 Edward Charles Smith，通行作 Edward John Smith），不擅自"改正"。
 7. **只追加。** 加材料不改旧行；确要改行，必须在 `improvement-log.md` 留下原因。
 
-**怎么算答得好**：见 `../../../research/rubric.md`（G 有据 / B 守界 / U 存疑透明，各 0–2 分）。
+**怎么算答得好**：见 [评分标准](../../../week3&4/research/rubric.md)（G 有据 / B 守界 / U 存疑透明，各 0–2 分）。
 **怎么回答**：见 [`answers.md`](answers.md)。**怎么加料**：见 [`maintenance.md`](maintenance.md)。

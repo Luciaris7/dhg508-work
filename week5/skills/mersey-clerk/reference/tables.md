@@ -43,8 +43,7 @@
 它**不含** `quote`、`date_original`、`date_conversion`；需要引文原文时回到 `events` 取。
 
 ## 外键与约束
-共 **9 条**外键：`places.source_id`、`people.source_id`、`events.place_id`、`events.source_id`、
+共 **11 条**外键：`places.source_id`、`people.source_id`、`events.place_id`、`events.source_id`、
 `event_people.event_id`、`event_people.person_id`、`images.source_id`、`image_events.image_id`、
-`image_events.event_id`；`PRAGMA foreign_keys=ON`，`code/validate_db.py` 会检查。
-（Week 3 的同名文件写作「7 条」，与本项目 `research/database-design.md` 的「9 条」不一致；
-Week 5 已核对外键清单，此处更正为 9 条。）
+`image_events.event_id`、`event_people.source_id`、`image_events.source_id`；`PRAGMA foreign_keys=ON`，`code/validate_db.py` 会检查。
+详见[卷宗表结构与外键核对查询](../../../../week3&4/research/database-design.md)。

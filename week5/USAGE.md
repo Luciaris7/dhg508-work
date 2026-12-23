@@ -158,9 +158,9 @@ python code\check_deepseek.py                          # 一次最小调用
 python code\check_deepseek.py --ask "到底救了多少人？"    # 完整两步流水线
 
 # 卷宗（Week 3 的脚本，在 ..\week3&4\ 里）
-python ..\week3&4\code\build_db.py                      # 从 data/*.json 重建
-python ..\week3&4\code\validate_db.py                   # 引文回原文 + 外键校验
-python ..\week3&4\code\verify_sample.py                 # 随机 20 行对照原文
+python "..\week3&4\code\build_db.py"                      # 从 data/*.json 重建
+python "..\week3&4\code\validate_db.py"                   # 引文回原文 + 外键校验
+python "..\week3&4\code\verify_sample.py"                 # 随机 20 行对照原文
 ```
 
 ---

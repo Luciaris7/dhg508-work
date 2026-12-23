@@ -12,7 +12,7 @@
 
 ```powershell
 # 1) 会用到 ..\week3&4\ 里 Week 3 的卷宗与脚本（本文件夹不改动它们）
-Test-Path ..\week3&4\history.db  # True
+Test-Path "..\week3&4\history.db"  # True
 python --version                 # Python 3，只要标准库，无需 pip install
 
 # 2) 注册一个 DeepSeek API key（https://platform.deepseek.com/api_keys），只放在环境变量里。

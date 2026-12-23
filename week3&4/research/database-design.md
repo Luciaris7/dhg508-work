@@ -22,13 +22,13 @@ sources ─┬─< places ──────< events >────── people 
 | `image_events` | 13 | 图片与事件多对多 |
 | **合计** | **223** | 超过 200 行 |
 
-**外键（9 条）**：`places.source_id`、`people.source_id`、`events.place_id`、`events.source_id`、
+**外键（11 条）**：`places.source_id`、`people.source_id`、`events.place_id`、`events.source_id`、
 `event_people.event_id`、`event_people.person_id`、`images.source_id`、`image_events.image_id`、
-`image_events.event_id`。`PRAGMA foreign_keys=ON`，构建时校验通过。
+`image_events.event_id`、`event_people.source_id`、`image_events.source_id`。`PRAGMA foreign_keys=ON`，构建时校验通过。
 
 ## 每行都有出处与备注
 
-**每张表**都有 `source_id`（哪份文献）与 `locator`（文献内位置，如 `L3220-3237`、Commons 文件页），
+**除来源表本身外，六张表**都有 `source_id`（哪份文献）与 `locator`（文献内位置，如 `L3220-3237`、Commons 文件页），
 并有 `note` 列记录存疑：
 
 - `sources` 行本身就是文献，其 `code` + `local_path` 即出处，`note` 说明材料性质；
@@ -51,3 +51,28 @@ sources ─┬─< places ──────< events >────── people 
   是不同系统，note 中已说明。
 - **视图 `v_events_full`**：把 events 与 sources、places 连成一张宽表，方便回答与导出
   `records.json`。
+
+## 复核外键
+
+在 `week3&4` 目录用 SQLite 打开 `history.db`，运行下列查询。七张表共有 11 条外键。按表名排序，两个关联表各有三条，分别指向关联的两端和证据来源。早期的 9 条统计漏掉了两个来源字段。外键数量和引用是否完整需要分别检查。
+
+```sql
+SELECT m.name, count(f.id) AS foreign_keys
+FROM sqlite_master AS m
+LEFT JOIN pragma_foreign_key_list(m.name) AS f ON 1
+WHERE m.type = 'table' AND m.name NOT LIKE 'sqlite_%'
+GROUP BY m.name
+ORDER BY m.name;
+
+PRAGMA foreign_key_check;
+```
+
+| 表 | 外键数 |
+| --- | ---: |
+| event_people | 3 |
+| events | 2 |
+| image_events | 3 |
+| images | 1 |
+| people | 1 |
+| places | 1 |
+| sources | 0 |

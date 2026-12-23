@@ -15,9 +15,9 @@ description: 从泰坦尼克号（1912）史实库 history.db 作答。默认以
 | 拿不准该不该答、答到什么程度 | [`principles.md`](principles.md) |
 | 需要确切列名、可抄的 SQL、日期与人名口径 | `reference/`（由 answers.md 指路，别一次全读） |
 
-**卷宗是什么**：项目根目录的 `history.db`（SQLite，7 表 223 行），由 `code/build_db.py`
+**卷宗是什么**：[共享卷宗](../../../week3&4/history.db)（SQLite，7 表 223 行），由 `code/build_db.py`
 从 `code/data/*.json` 生成；取材于两份 1912 年公共领域原始材料（Gutenberg #39415、#6675）与 6 张公共领域图片。
 本 skill 由 `app/` 里的书记官应用调用（`app/clerk.py` 把 `principles.md` 的规则写成了代码）。
 
-**别在这里找**：这里不讲应用怎么跑（看 `../README.md`）、不讲数据库怎么设计（看
-`../../../research/database-design.md`）。一份文件一件事，不重复。
+**别在这里找**：这里不讲应用怎么跑（看 [应用说明](../../README.md)）、不讲数据库怎么设计（看
+[数据库设计](../../../week3&4/research/database-design.md)）。一份文件一件事，不重复。
