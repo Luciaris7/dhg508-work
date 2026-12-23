@@ -1,0 +1,10 @@
+{
+  "model": "deepseek-flash",
+  "created_unix": 1798014373,
+  "image_sha256": "9eff707b4931f1c7613726101caf9ee6e46da11f8e64a67be8d54255581bf62f",
+  "finish_reason": "stop",
+  "prompt_tokens": 258,
+  "completion_tokens": 21,
+  "transcription": "TITANIC\nDISASTER\nGREAT LOSS\nOF LIFE\nEVENING NEWS",
+  "matches_checked_lines": true
+}

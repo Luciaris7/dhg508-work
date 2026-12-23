@@ -22,6 +22,6 @@ The first project asks how to check a witness’s account against a record. The 
 
 ## Reading the archive
 
-Weeks 1, 2, 6 and 7 are December reconstructions assisted by Codex. The exact Week 6 conversation with Bo remains unverified. The Week 2 answer records the vision method actually used. Weeks 3 and 4 share [one database](week3&4) to preserve the working paths used by Weeks 5 and 8. Their original commits remain in history. Weeks 9–11 retain their own historical descriptions, including changes to the number of endings between presentation and release.
+Weeks 1, 2, 6 and 7 are December reconstructions assisted by Codex. The exact Week 6 conversation with Bo remains unverified. Week 2 includes a [DeepSeek vision run](projects/titanic-press/sources/processed/deepseek-ocr.json) that matched the five lines of the placard. Weeks 3 and 4 share [one database](week3&4) to preserve the working paths used by Weeks 5 and 8. Their original commits remain in history. Weeks 9–11 retain their own historical descriptions, including changes to the number of endings between presentation and release.
 
 The public link was used for the November course build. The December v1.8 export passed all four local browser checks. For the December changes, extract the repository and open [week11/code](week11/code) locally. See the [revision notes](week11/code/CHANGELOG-1.8.md) for controls and test coverage.
