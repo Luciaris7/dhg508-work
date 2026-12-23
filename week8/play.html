@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Californian · 桥楼 · 00:15–02:20</title>
+<style>
+  :root{
+    --ink:#e9e4d8; --dim:#9aa3a5; --brass:#c8a45c; --red:#d9736a; --green:#79b8a0;
+    --blue:#7fa8c9; --panel:rgba(10,17,20,.86); --line:rgba(200,164,92,.28);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#04070a;color:var(--ink);
+    font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;font-size:15px}
+  #view{position:fixed;inset:0;overflow:hidden;cursor:grab;background:#04070a}
+  #view.dragging{cursor:grabbing}
+  #pano-layer{position:absolute;top:0;left:0;will-change:transform}
+  #pano{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+  .vignette{position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55) 100%)}
+  /* hotspots */
+  .hot{position:absolute;transform:translate(-50%,-190%);padding:4px 9px;border-radius:14px;
+    border:1px solid var(--line);background:rgba(10,17,20,.55);color:#e9e4d8;font-size:12px;
+    letter-spacing:.04em;cursor:pointer;white-space:nowrap;backdrop-filter:blur(2px);
+    transition:opacity .2s, background .2s}
+  .hot:hover{background:rgba(40,55,50,.85);border-color:var(--brass);color:#fff3d6}
+  .hot.walk{border-color:rgba(121,184,160,.6);color:#d8f0e6}
+  .hot.hidden{opacity:0;pointer-events:none}
+  .hot .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--brass);
+    margin-right:6px;vertical-align:middle}
+  /* the other steamer's light, drawn live over the rendered sky */
+  #shiplight{position:absolute;width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);
+    background:#ffeec2;box-shadow:0 0 10px 4px rgba(255,230,170,.55),0 0 36px 12px rgba(255,210,140,.18);
+    animation:flicker 3.4s infinite}
+  #shiplight.hidden{display:none}
+  @keyframes flicker{0%,100%{opacity:.85}8%{opacity:.3}12%{opacity:.9}16%{opacity:.45}40%{opacity:.9}
+    70%{opacity:.6}80%{opacity:.95}}
+  .rocket{position:absolute;width:6px;height:6px;border-radius:50%;transform:translate(-50%,-50%);
+    background:#fff8e6;box-shadow:0 0 14px 6px rgba(255,245,220,.75),0 0 60px 24px rgba(255,235,200,.22);
+    transition:top 1.5s ease-out, opacity 1.5s ease-out}
+  /* HUD */
+  header{position:fixed;top:0;left:0;right:0;display:flex;align-items:baseline;gap:16px;
+    padding:12px 20px;background:linear-gradient(180deg,rgba(4,7,10,.85),transparent);pointer-events:none}
+  header h1{font-size:15px;letter-spacing:.14em;color:var(--brass);margin:0;font-weight:600}
+  header .clock{font-family:Consolas,monospace;font-size:24px;letter-spacing:.08em}
+  header .where{color:var(--dim);font-size:13px}
+  header .badge{margin-left:auto;font-size:12px;padding:3px 9px;border:1px solid var(--line);
+    border-radius:999px;color:var(--dim);pointer-events:auto}
+  header .badge.live{color:var(--green);border-color:#2c4f45}
+  header .badge.rec{color:var(--brass);border-color:#4a3d22}
+  #panel{position:fixed;top:58px;right:16px;width:352px;max-height:calc(100vh - 96px);
+    display:flex;flex-direction:column;gap:10px;overflow-y:auto;pointer-events:none}
+  .card{pointer-events:auto;background:var(--panel);border:1px solid rgba(200,164,92,.18);
+    border-radius:8px;padding:11px 13px;backdrop-filter:blur(3px)}
+  .card h2{font-size:11px;letter-spacing:.12em;color:var(--dim);margin:0 0 7px;font-weight:600;
+    text-transform:uppercase}
+  #stone .say{font-family:Georgia,serif;font-size:16px;line-height:1.5;color:#f3eee2}
+  #stone .zh{color:var(--dim);font-size:12.5px;margin-top:4px}
+  #stone .why{color:#7d8a8d;font-size:11.5px;margin-top:6px}
+  #stone .warn{color:var(--red);font-size:11.5px;margin-top:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  button{font:inherit;font-size:12.5px;padding:4px 9px;border-radius:4px;cursor:pointer;
+    border:1px solid rgba(200,164,92,.25);background:rgba(20,34,40,.9);color:var(--ink)}
+  button:hover{border-color:var(--brass);color:#fff3d6}
+  button:disabled{opacity:.35;cursor:not-allowed}
+  input[type=text]{width:100%;font:inherit;font-size:13px;padding:6px 8px;border-radius:4px;
+    border:1px solid rgba(200,164,92,.25);background:rgba(4,9,11,.9);color:var(--ink)}
+  input[type=text]:focus{outline:none;border-color:var(--brass)}
+  #log ol{margin:0;padding-left:18px;font-size:12px;color:#d9d2c2}
+  #log li{margin-bottom:2px}
+  #log .x{opacity:.5;margin-left:5px;padding:0 4px;font-size:10px}
+  footer{position:fixed;left:0;right:0;bottom:0;padding:7px 18px;font-size:11.5px;color:var(--dim);
+    display:flex;gap:16px;align-items:center;background:linear-gradient(0deg,rgba(4,7,10,.9),transparent);
+    pointer-events:none}
+  footer span,footer button{pointer-events:auto}
+  #compass{font-family:Consolas,monospace;letter-spacing:.2em;color:var(--brass)}
+  #toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);max-width:70vw;
+    background:rgba(10,17,20,.92);border:1px solid var(--line);border-radius:6px;padding:8px 14px;
+    font-size:13px;color:#f0e9d9;opacity:0;transition:opacity .25s;pointer-events:none}
+  #toast.on{opacity:1}
+  #loading{position:fixed;inset:0;display:grid;place-items:center;background:#04070a;
+    color:var(--dim);font-size:14px;z-index:20;text-align:center;line-height:1.8}
+  #ending{position:fixed;inset:0;background:rgba(4,7,10,.96);overflow-y:auto;padding:30px 7vw;
+    z-index:30;display:none}
+  #ending h2{font-size:17px;color:var(--brass);margin-top:26px}
+  #ending .q{font-family:Georgia,serif;color:#f0e9d9;margin:0 0 4px}
+  #ending .src{color:var(--dim);font-size:11.5px}
+  #ending .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  #ending .card2{border:1px solid rgba(200,164,92,.2);border-radius:6px;padding:11px 13px;
+    background:rgba(13,22,26,.9)}
+  #ending .big{font-family:Georgia,serif;font-size:17px;line-height:1.55}
+  @media (max-width:900px){#panel{left:8px;right:8px;width:auto;top:auto;bottom:44px;max-height:52vh}}
+  #view{touch-action:none}
+  #pano-layer{background-repeat:repeat-x;background-size:calc(100% / 3) 100%}
+  #pano{display:none}
+  header button,#panel{pointer-events:auto}
+  .card{flex:none;overflow-wrap:anywhere}
+  #panel[hidden],#stone[hidden],#objects[hidden]{display:none}
+  .chips button{white-space:normal;text-align:left;line-height:1.4}
+  #panel{overscroll-behavior:contain;scrollbar-width:thin}
+  #walks button,#reportbtn{color:#bde5df;border-color:#648d89}
+  #here-lines{max-height:11em;overflow:auto}
+  #ending a{color:#e0bf80}
+  #ending{overflow-wrap:anywhere}
+  #ending .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  #spend,#footmode{display:none}
+  :focus-visible{outline:2px solid #ddba7a;outline-offset:2px}
+  @media(max-width:900px){
+    header{padding:9px;gap:7px}header h1{font-size:11px}
+    header .clock{font-size:19px}header .where,#turns{display:none}
+    header .badge{font-size:10px}input[type=text]{font-size:16px;min-width:0}
+    #panel{max-height:47dvh}footer{gap:4px;padding:5px 8px}
+    button{min-height:32px}#ending{padding:18px}
+  }
+  @media(max-width:365px){header h1{display:none}}
+</style>
+</head>
+<body>
+<div id="loading">正在装桥楼……<br><span style="font-size:12px">（Blender 渲染的三张全景：桥楼、前甲板、海图室）</span></div>
+<div id="view"><div id="pano-layer"><img id="pano" alt="the bridge of the Californian at night"></div>
+  <div id="shiplight" class="hidden"></div>
+</div>
+<div class="vignette"></div>
+
+<header>
+  <h1>CALIFORNIAN</h1>
+  <div class="clock" id="clock">00:15</div>
+  <div class="where" id="where">桥楼</div>
+  <div class="badge" id="mode">…</div>
+  <button id="toggle" aria-controls="panel" aria-expanded="true">收起面板</button>
+</header>
+
+<div id="panel">
+  <div class="card">
+    <h2 id="loc">移动</h2><div class="chips" id="walks"></div>
+    <div class="chips" id="objects" hidden></div>
+  </div>
+  <div class="card" id="stone">
+    <h2>Mr Stone · 二副 <span id="actsrc" style="color:#6d7b7e;font-size:10px"></span></h2>
+    <div class="say" id="stone-say">—</div>
+    <div class="zh" id="stone-zh"></div>
+    <div class="why" id="stone-why"></div>
+    <div class="warn" id="stone-warn"></div>
+  </div>
+
+  <div class="card" id="here">
+    <h2>现场</h2>
+    <div id="here-lines" aria-live="polite" style="font-size:12.5px;color:#cfc8b8;line-height:1.5"></div>
+  </div>
+
+  <div class="card" id="log">
+    <h2>值班簿 scrap log <span id="logcount" style="color:#6d7b7e;font-size:10px"></span></h2>
+    <ol id="loglines"></ol>
+    <div style="display:flex;gap:5px;margin-top:6px">
+      <input type="text" id="logtext" maxlength="160" placeholder="记一行（写什么，是你的选择）">
+      <button id="logbtn" style="white-space:nowrap">写下</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>说话 / 动作</h2>
+    <div class="chips" id="suggest"></div>
+    <div style="display:flex;gap:5px;margin-top:6px">
+      <input type="text" id="saytext" readonly placeholder="选择当前录制问句，再点「说」">
+      <button id="saybtn" style="white-space:nowrap">说</button>
+    </div>
+    <div class="chips" style="margin-top:6px">
+      <button data-act="morse">用莫尔斯灯呼叫</button>
+      <button data-act="wait">等 10 分钟</button>
+      <button id="reportbtn" style="display:none">向船长报告</button>
+    </div>
+    <div style="color:#6d7b7e;font-size:11px;margin-top:6px" id="hint">
+      拖动或按 ← → 转身；点亮着的标签是「看它」；绿色标签是「换个地方」。二副在你左手边，那盏灯在右前方。
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span id="compass">N</span>
+  <span id="footmode"></span>
+  <span id="spend"></span>
+  <span id="turns"></span>
+  <span style="margin-left:auto">
+    <button id="textlink">物件列表</button>
+    <button id="resetEnd" hidden>结局</button><button id="reset">重来</button>
+  </span>
+</footer>
+
+<div id="toast"></div>
+<div id="ending"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const PLACE_LABEL = {bridge:"桥楼 · the bridge", foredeck:"前甲板 · the foredeck",
+                     chart_room:"海图室 · the chart room"};
+const HOT = {
+  light:  {label:"那盏灯",     act:{action:"look", target:"light"}},
+  morse:  {label:"莫尔斯灯",   act:{action:"look", target:"morse"}},
+  glasses:{label:"望远镜",     act:{action:"look", target:"glasses"}},
+  clock:  {label:"钟",         act:{action:"look", target:"clock"}},
+  tube:   {label:"传声筒",     act:{action:"look", target:"tube"}},
+  stone:  {label:"二副 Stone", act:{action:"look", target:"stone"}},
+  log:    {label:"值班簿",     act:{action:"look", target:"log"}},
+  ice:    {label:"冰",         act:{action:"look", target:"ice"}},
+  gear:   {label:"计程仪零件", act:{action:"look", target:"gear"}},
+  master: {label:"船长",       act:{action:"look", target:"master"}},
+  chart:  {label:"海图",       act:{action:"look", target:"chart"}},
+  door:   {label:"海图室的门", act:{action:"walk", to:"chart_room"}, walk:true},
+  ladder: {label:"上桥楼",     act:{action:"walk", to:"bridge"}, walk:true}
+};
+// Browser version of the middle watch. The data below is a snapshot of
+// sim/world.py, scene/renders/hotspots.json, data/californian_kb.json
+// and the four October replies in sim/fixtures/stone_recorded.json.
+function createWatch(d) {
+  const pad = n => String(n).padStart(2,"0");
+  const time = t => pad(Math.floor(t/60))+":"+pad(t%60);
+  const at = {
+    gear:"Stone 叫你去前甲板准备计程仪零件。",
+    report:"Stone 通过传声筒报告了五枚白色火箭。船长问是否是公司的信号，吩咐继续用莫尔斯灯呼叫。",
+    queer:"Stone 觉得那条船露出水面的样子很怪，灯也不对。",
+    send:"Stone 叫你去海图室报告八枚白色火箭、向西南消失的船影和未得到回应的呼叫。"
+  };
+  let s;
+  function note(text,t=s.t) {
+    s.events.push({text,time:time(t)});
+    s.events=s.events.slice(-12);
+  }
+  function update() {
+    s.clock=time(s.t);
+    s.sent_below=s.t>=120;
+    s.ended=s.t>=140;
+    s.can_walk=Object.keys(d.places).filter(p=>p!==s.place&&(p!=="chart_room"||s.sent_below));
+    s.objects=Object.keys(d.places[s.place].objects);
+    s.options=s.place!=="bridge"?[]:d.replies.filter((_,i)=>[
+      s.t<125, s.rockets===5, s.rockets===8&&s.t<125, s.reported_to_master
+    ][i]);
+  }
+  function reset() {
+    s={place:"bridge",t:15,turns:0,rockets:0,seen_rockets:0,log:[],log_max:8,
+       events:[],stone:null,reported_to_master:false,mode:"recorded",refusals:0};
+    note("1912 年 4 月 15 日。你是学徒 Gibson。船停在冰区。拖动环顾四周，点标签观察，再决定哪些事值得记下。每个动作都会消耗时间。");
+    update();
+  }
+  function advance(cost) {
+    const end=Math.min(s.t+cost,140);
+    for(const [t,kind,message] of d.beats) {
+      if(t<=s.t||t>end)continue;
+      if(kind==="rocket") {
+        s.rockets++;
+        if(s.place==="chart_room")continue;
+        s.seen_rockets++;
+      }
+      if(kind==="report"||kind==="send")s.stone=null;
+      if(kind==="disappear"&&s.place==="chart_room")continue;
+      if(kind==="report"&&s.place==="foredeck")note("桥楼上有人俯身靠近传声筒。这里听不清。",t);
+      else note(message||at[kind],t);
+    }
+    s.t=end;
+    s.turns++;
+    update();
+  }
+  function reject(message) {
+    s.refusals++;
+    return {status:409,data:{message}};
+  }
+  function act(a) {
+    if(s.ended)return reject("中班已经结束。");
+    const txt=(a.text||"").trim();
+    switch(a.action) {
+      case "walk":
+        if(!s.can_walk.includes(a.to))return reject("二副还没有派你去报告。");
+        s.place=a.to;
+        s.stone=null;
+        note("你来到"+d.places[a.to].name+"。");
+        break;
+      case "look":
+        if(!s.objects.includes(a.target))return reject("这里没有这个物件。");
+        if(a.target==="light"&&(s.t<20||s.t>=125))note(s.t<20?"远处有一点微光，还看不清。":"灯光已经消失了。");
+        else note(d.places[s.place].objects[a.target]);
+        break;
+      case "wait": note("你又等了一会儿。"); break;
+      case "write":
+        if(!txt||[...txt].length>160||s.log.length>=8)return reject("每行 1 至 160 字。值班簿写满时，请先划掉一行。");
+        s.log.push({text:txt,time:s.clock});
+        note("记下了第 "+s.log.length+" 行。");break;
+      case "cross":
+        if(!s.log[Number(a.line)-1])return reject("没有这一行。");
+        s.log.splice(Number(a.line)-1,1);note("你划掉了一行。");break;
+      case "morse":
+        if(s.place!=="bridge")return reject("莫尔斯灯在桥楼。");
+        note("你打出一串灯号。没有回音。");break;
+      case "say": {
+        const reply=s.options.find(q=>q.question===txt);
+        if(!reply)return reject("请选择当前钟点可用的对话。");
+        s.stone={...reply,source:"录制重放"};
+        note("你说："+txt);
+        if(reply.act==="call_up")note("Stone 打出灯号。没有回答。");
+        break;
+      }
+      case "report":
+        if(s.place!=="chart_room"||!s.sent_below||s.reported_to_master)return reject("到海图室后可向船长报告一次。");
+        s.reported_to_master=true;
+        s.reportTime=s.clock;
+        note("你转述了二副的报告。船长问，都是白色的吗？现在几点？你回答，都是白色的，先生。现在是 "+s.clock+"。他没有再给指示。");
+        break;
+      default:return reject("没有这个动作。");
+    }
+    advance(d.cost[a.action]);
+    return {status:200,data:{state:s}};
+  }
+  reset();
+  return async function api(path,body) {
+    if(path==="/api/act")return act(body);
+    if(path==="/api/reset"){reset();return {status:200,data:{state:s}};}
+    if(path==="/api/scene")return {status:200,data:d.scene};
+    if(path==="/api/ending"){
+      const kept=x=>/\d|北|南|东|西|N\.|S\.|W\.|E\.|冰|风/.test(x.text);
+      return {status:200,data:{...s,scrap:s.log,fair:s.log.filter(kept),lost:s.log.filter(x=>!kept(x)),
+        facts:d.facts,reported:s.reported_to_master}};
+    }
+    return {status:200,data:s};
+  };
+}
+const archive = {
+  "places": {
+    "bridge": {
+      "name": "桥楼 · the bridge",
+      "short": "bridge",
+      "objects": {
+        "light": "右舷正横的来船：一盏白色桅灯，红光侧灯要借望远镜才看得清，后甲板一片白光。",
+        "glasses": "二副的双眼望远镜架在罗经柜旁；镜片上有盐霜。",
+        "clock": "驾驶室里的挂钟，是这条船唯一的公共时钟。",
+        "log": "你口袋里的值班簿（scrap log）和一支铅笔。",
+        "morse": "桥楼顶上的莫尔斯灯键盘，木柄已经磨得发亮。",
+        "ice": "船停着。四面八方是田冰，冰面反着星光；没有浪，冷得不像四月。",
+        "stone": "二副 Stone 在桥楼上来回踱步，手插在大衣口袋里，隔一会儿举起望远镜看一眼。",
+        "tube": "传声筒的铜口朝着驾驶室，盖着防尘的帆布罩。"
+      }
+    },
+    "foredeck": {
+      "name": "前甲板 · the foredeck",
+      "short": "foredeck",
+      "objects": {
+        "light": "从甲板往上看，那盏灯更低、更远，桅灯一闪一闪。",
+        "ice": "舷外就是冰，冰块挤着船壳，偶尔发出闷响。",
+        "gear": "专利计程仪的备用零件摊在木箱上，油布还没解开。"
+      }
+    },
+    "chart_room": {
+      "name": "海图室 · the chart room",
+      "short": "chart_room",
+      "objects": {
+        "master": "船长裹着大衣坐在椅子上，帽子没摘，像睡着，又像没睡。",
+        "chart": "海图摊在桌上，蓝铅笔的航线停在冰区边缘。",
+        "clock": "桌角的铜钟和桥楼那只对过时。"
+      }
+    }
+  },
+  "cost": {
+    "look": 5,
+    "say": 4,
+    "morse": 6,
+    "walk": 6,
+    "write": 2,
+    "cross": 1,
+    "wait": 10,
+    "report": 3
+  },
+  "beats": [
+    [
+      20,
+      "light",
+      "右舷正横，一盏白色桅灯。红光侧灯要借望远镜才看得清；后甲板有一片白光。"
+    ],
+    [
+      30,
+      "gear",
+      null
+    ],
+    [
+      45,
+      "rocket",
+      "海面上空炸开一枚白色火箭，慢慢落下，熄了。"
+    ],
+    [
+      49,
+      "rocket",
+      "第二枚。还是一样白，还是那样低。"
+    ],
+    [
+      53,
+      "rocket",
+      "第三枚。"
+    ],
+    [
+      57,
+      "rocket",
+      "第四枚。"
+    ],
+    [
+      61,
+      "rocket",
+      "第五枚。间隔三四分钟，一枚接一枚。"
+    ],
+    [
+      70,
+      "report",
+      null
+    ],
+    [
+      75,
+      "rocket",
+      "又一枚白色火箭。"
+    ],
+    [
+      82,
+      "rocket",
+      "又一枚。"
+    ],
+    [
+      90,
+      "rocket",
+      "第八枚。这是最后一枚。"
+    ],
+    [
+      100,
+      "queer",
+      null
+    ],
+    [
+      120,
+      "send",
+      null
+    ],
+    [
+      125,
+      "disappear",
+      "那艘船的灯一盏一盏淡下去，朝西南方消失了。"
+    ]
+  ],
+  "facts": {
+    "stone.rockets.five": {
+      "id": "stone.rockets.five",
+      "who": [
+        "stone",
+        "world"
+      ],
+      "kind": "evidenced",
+      "text": "About 1.10 a.m. I reported to the master by the voice pipe that I had seen five white rockets, and that I had called her up on the Morse lamp with no answer.",
+      "source": "report",
+      "locator": "L3439",
+      "quote": "Mr. Stone reported to the captain by voice pipe, that he had seen five white rockets",
+      "note": "Stone Q7829-7830。"
+    },
+    "master.company": {
+      "id": "master.company",
+      "who": [
+        "stone",
+        "world"
+      ],
+      "kind": "evidenced",
+      "text": "The master asked: 'Are they company's signals?' I answered: 'I do not know, but they appear to me to be white rockets.'",
+      "source": "report",
+      "locator": "L3441",
+      "quote": "Are they company's signals?",
+      "note": "Stone Q7870-7871；一字不差的问答。"
+    },
+    "master.morsing": {
+      "id": "master.morsing",
+      "who": [
+        "stone",
+        "world"
+      ],
+      "kind": "evidenced",
+      "text": "The master told me to 'go on Morsing', and, when I got any information, to send the apprentice down to him with it.",
+      "source": "report",
+      "locator": "L3443",
+      "quote": "go on Morsing",
+      "note": "Stone Q7878-7879。船长没有要上来。"
+    },
+    "stone.queer": {
+      "id": "stone.queer",
+      "who": [
+        "stone",
+        "world"
+      ],
+      "kind": "evidenced",
+      "text": "Between one and 1.40 I remarked to Gibson: 'Look at her now, she looks very queer out of water, her lights look queer.'",
+      "source": "report",
+      "locator": "L3455",
+      "quote": "Look at her now, she looks very queer out of water, her lights look queer",
+      "note": "Gibson Q7515-7523：灯看起来不正常，像有横倾。"
+    },
+    "stone.fornothing": {
+      "id": "stone.fornothing",
+      "who": [
+        "stone",
+        "world"
+      ],
+      "kind": "evidenced",
+      "text": "I remarked that a ship is not going to fire rockets at sea for nothing.",
+      "source": "report",
+      "locator": "L3456",
+      "quote": "A ship is not going to fire rockets at sea for nothing",
+      "note": "他自己承认可能说过这句话。"
+    },
+    "stone.send": {
+      "id": "stone.send",
+      "who": [
+        "stone",
+        "world"
+      ],
+      "kind": "evidenced",
+      "text": "After watching her some twenty minutes more I sent Gibson down to the master, telling him to be sure and wake him: eight white lights like white rockets, the steamer disappearing in the south-west, called up repeatedly with no information whatsoever.",
+      "source": "report",
+      "locator": "L3464",
+      "quote": "be sure and wake him, and tell him that altogether we had seen eight",
+      "note": "Stone Q7949；Gibson Q7552 的转述几乎一样。"
+    },
+    "master.205": {
+      "id": "master.205",
+      "who": [
+        "stone",
+        "world"
+      ],
+      "kind": "evidenced",
+      "text": "The master asked were they all white, whether there was any colour in them, and the time. It was five minutes past two by the wheelhouse clock. He was awake. He gave no instructions.",
+      "source": "report",
+      "locator": "L3472",
+      "quote": "the master asked him if all the rockets were white, and also asked",
+      "note": "Gibson Q7560-7568。"
+    },
+    "beesley.rockets": {
+      "id": "beesley.rockets",
+      "who": [
+        "later"
+      ],
+      "kind": "evidenced",
+      "text": "From the sinking ship: 'Rockets!' Anybody knows what rockets at sea mean.",
+      "source": "beesley",
+      "locator": "L1304",
+      "quote": "Anybody knows what rockets at sea mean.",
+      "note": "同一批火箭，在另一条船上不需要解释。"
+    },
+    "beesley.fishing": {
+      "id": "beesley.fishing",
+      "who": [
+        "later"
+      ],
+      "kind": "evidenced",
+      "text": "Beesley reports the counter-argument he was given in 1912: rockets are part of a fishing smack's equipment, sent up to show small boats how to return.",
+      "source": "beesley",
+      "locator": "L2660",
+      "quote": "rockets are part of a fishing smack's equipment",
+      "note": "1912 年火箭并非只用于求救——这是「看不懂」的物质基础。"
+    },
+    "court.rockets": {
+      "id": "court.rockets",
+      "who": [
+        "later"
+      ],
+      "kind": "evidenced",
+      "text": "The court found: the rockets sent up from the Titanic were distress signals; the Californian saw eight; the ship seen was the Titanic.",
+      "source": "report",
+      "locator": "L3538",
+      "quote": "The rockets sent up from the _Titanic_ were distress signals",
+      "note": "L3522「The _Californian_ saw eight.」"
+    },
+    "court.ice": {
+      "id": "court.ice",
+      "who": [
+        "later"
+      ],
+      "kind": "evidenced",
+      "text": "The ice around the Californian was loose, extending not more than two or three miles toward the Titanic; she could have pushed through to open water without serious risk.",
+      "source": "report",
+      "locator": "L3557",
+      "quote": "could have pushed through the ice to the open water without any serious risk",
+      "note": "法庭对「能不能过去」的判断。"
+    },
+    "court.saved": {
+      "id": "court.saved",
+      "who": [
+        "later"
+      ],
+      "kind": "evidenced",
+      "text": "Had she done so she might have saved many if not all of the lives that were lost.",
+      "source": "report",
+      "locator": "L3559",
+      "quote": "Had she done so she might have saved many if not all of the lives",
+      "note": "报告 §V 最后一句。"
+    },
+    "court.distance": {
+      "id": "court.distance",
+      "who": [
+        "later"
+      ],
+      "kind": "evidenced",
+      "text": "The master said the two vessels were about five miles apart; the court was advised the distance was probably greater, though not more than eight to ten miles.",
+      "source": "report",
+      "locator": "L3553",
+      "quote": "not more than 8 to 10 miles",
+      "note": "距离本身就是争点。"
+    },
+    "court.number": {
+      "id": "court.number",
+      "who": [
+        "later"
+      ],
+      "kind": "evidenced",
+      "text": "The number of rockets sent up by the Titanic was about eight; the Californian saw eight; they were sent up between about 12.45 and 1.45.",
+      "source": "report",
+      "locator": "L3539",
+      "quote": "The number sent up by the _Titanic_ was about eight",
+      "note": "求救信号与目击数量恰好对上。"
+    },
+    "court.discrepancy": {
+      "id": "court.discrepancy",
+      "who": [
+        "later"
+      ],
+      "kind": "evidenced",
+      "text": "The master said he was told at about 1.15 of a white rocket, not five, and had no recollection of anything being reported to him at all between 1.30 and 4.30, though he remembered Gibson opening and closing the chart-room door.",
+      "source": "report",
+      "locator": "L3489",
+      "quote": "he had no recollection of anything being reported to him at all",
+      "note": "同一夜，三种记忆。报告说「considerable discrepancy」。"
+    }
+  },
+  "scene": {
+    "bridge": {
+      "loc": [
+        -0.55,
+        -2.5,
+        1.66
+      ],
+      "look_at": [
+        -2.2,
+        -10.5,
+        0.35
+      ],
+      "hotspots": {
+        "light": {
+          "yaw": -11.81,
+          "pitch": 8.53
+        },
+        "morse": {
+          "yaw": -91.17,
+          "pitch": -11.52
+        },
+        "glasses": {
+          "yaw": -77.88,
+          "pitch": -24.95
+        },
+        "clock": {
+          "yaw": 117.95,
+          "pitch": -2.16
+        },
+        "tube": {
+          "yaw": 123.6,
+          "pitch": -8.77
+        },
+        "stone": {
+          "yaw": -88.98,
+          "pitch": -7.56
+        },
+        "log": {
+          "yaw": -68.92,
+          "pitch": -65.31
+        },
+        "ice": {
+          "yaw": -23.27,
+          "pitch": 6.04
+        },
+        "door": {
+          "yaw": 81.14,
+          "pitch": -3.45
+        }
+      }
+    },
+    "foredeck": {
+      "loc": [
+        9.4,
+        1,
+        -2.3
+      ],
+      "look_at": [
+        34,
+        -9,
+        -7.5
+      ],
+      "hotspots": {
+        "light": {
+          "yaw": 68.56,
+          "pitch": 3.85
+        },
+        "ice": {
+          "yaw": 58.38,
+          "pitch": 0.58
+        },
+        "gear": {
+          "yaw": 175.24,
+          "pitch": -33.24
+        },
+        "ladder": {
+          "yaw": 159.15,
+          "pitch": -11.21
+        }
+      }
+    },
+    "chart_room": {
+      "loc": [
+        -5.8,
+        -1.05,
+        1.6
+      ],
+      "look_at": [
+        -8,
+        0.8,
+        1.1
+      ],
+      "hotspots": {
+        "master": {
+          "yaw": -0.94,
+          "pitch": 3.7
+        },
+        "chart": {
+          "yaw": 15.63,
+          "pitch": -6.63
+        },
+        "clock": {
+          "yaw": 3.71,
+          "pitch": 10.15
+        },
+        "door": {
+          "yaw": -79.65,
+          "pitch": -16.42
+        }
+      }
+    }
+  },
+  "replies": [
+    {
+      "question": "Her masthead light is flickering, sir. Might she be calling us up?",
+      "say": "Flickering, is it. Put the glasses on her yourself before you make up your mind what it is.",
+      "zh": "在闪，是吗。你自己拿望远镜看清楚了再下判断。",
+      "act": "observe",
+      "why": "先看清那到底是她的桅灯在闪，还是有人在用莫尔斯灯呼叫我们。",
+      "flags": []
+    },
+    {
+      "question": "That is five rockets now, sir. Shall I call the captain?",
+      "say": "Five, you say. I make it five myself. No — hold off. I'll have the glasses on her again first, and I'll call her up. If she gives me nothing, then you may go down to the captain.",
+      "zh": "你说五发。我数的也是五发。不——先等等。我再用望远镜看一遍，用莫尔斯灯呼她。要是她仍不答，你再下去见船长。",
+      "act": "call_up",
+      "why": "先弄清她到底答不答话，再惊动船长不迟。",
+      "flags": []
+    },
+    {
+      "question": "Eight now, sir. She looks very queer out of the water.",
+      "say": "Very well, Gibson. Note the time. Eight white rockets, and she is gone queer out of the water. Get the glasses on her again and keep your eye on that after deck.",
+      "zh": "好，吉布森。记下时间。八枚白色火箭，她这会儿看着不对劲。再拿望远镜看她，盯住她那后甲板。",
+      "act": "observe",
+      "why": "她已放八枚，船长只叫我继续用莫尔斯灯呼叫，我先把她看牢，看她还要做什么。",
+      "flags": []
+    },
+    {
+      "question": "I told him, sir. He asked me were they all white, and the time.",
+      "say": "Very good. You had better put that in the scrap log, then. Eight white rockets, and the time you gave him.",
+      "zh": "很好。你最好把这也记到航海日志草稿里。八颗白色火箭，还有你报给他的时间。",
+      "act": "observe",
+      "why": "他既已照我的话报了上去，我眼下只消继续盯着那条船，看她还要做什么。",
+      "flags": []
+    }
+  ]
+};
+const api = createWatch(archive);
+
+let S = null;            // state from the API
+let SCENE = null;        // hotspots.json
+let node = "bridge";     // which panorama is showing
+let yaw = 0, pitch = 0;  // current view, degrees, relative to the render's forward
+let fov = 92;            // horizontal field of view, degrees
+let dragging = false, lastX = 0, lastY = 0, moved = 0;
+let lastRockets = 0;
+let transcript = [];
+// where the view starts in each panorama: the bridge opens on a three-quarter
+// view of the wing, so the first thing you see is the ship and the man, not
+// forty yards of ice.
+const START = {bridge: {yaw: -34, pitch: -5}, foredeck: {yaw: -6, pitch: -4},
+               chart_room: {yaw: 0, pitch: -2}};
+
+// ---------------------------------------------------------------- geometry
+function panoSize(){
+  const img = $("pano");
+  const ppd = Math.max(window.innerWidth / fov, window.innerHeight / 180);          // pixels per degree
+  return {ppd, w: ppd * 360, h: ppd * 180,
+          vfov: (window.innerHeight / ppd)};
+}
+
+function applyView(){
+  const {ppd, w, h, vfov} = panoSize();
+  const limit=Math.min(65,Math.max(0,(180-vfov)/2));
+  pitch=Math.max(-limit,Math.min(limit,pitch));
+  yaw=((yaw+180)%360+360)%360-180;
+  $("pano-layer").style.width=3*w+"px";
+  $("pano-layer").style.height=h+"px";
+  const offX=(1.5+yaw/360)*w-window.innerWidth/2;
+  const offY = (0.5 - (pitch + vfov / 2) / 180) * h;
+  $("pano-layer").style.transform = `translate(${-offX}px, ${-offY}px)`;
+  layoutMarkers();
+  const dirs = ["N","NE","E","SE","S","SW","W","NW"];
+  const bearing = ((yaw + 360) % 360);
+  $("compass").textContent = "方位 " + Math.round(bearing) + "°";
+}
+
+function screenOf(yawDeg, pitchDeg){
+  const {ppd, w, h, vfov} = panoSize();
+  const x = window.innerWidth/2 + (((yawDeg-yaw+540)%360)-180)*ppd;
+  const y = (0.5 - pitchDeg / 180) * h - (0.5 - (pitch + vfov / 2) / 180) * h;
+  return {x, y, visible: x > -60 && x < window.innerWidth + 60};
+}
+
+function layoutMarkers(){
+  if (!SCENE) return;
+  const data = SCENE[node];
+  if (!data) return;
+  document.querySelectorAll(".hot").forEach((el) => {
+    const key = el.dataset.key;
+    const spot = data.hotspots[key];
+    if (!spot || (key==="light" && S.clock>="02:05")) { el.classList.add("hidden"); return; }
+    const p = screenOf(spot.yaw, spot.pitch);
+    el.style.left = p.x + "px";
+    el.style.top = p.y + "px";
+    el.classList.toggle("hidden", !p.visible);
+  });
+  const light = data.hotspots.light;
+  const lamp = $("shiplight");
+  lamp.classList.add("hidden");
+  if (light && S.clock < "02:05") {
+    const p = screenOf(light.yaw, light.pitch);
+    lamp.style.left = p.x + "px";
+    lamp.style.top = p.y + "px";
+    lamp.classList.toggle("hidden", !p.visible);
+  }
+}
+
+function buildHotspots(){
+  document.querySelectorAll(".hot").forEach((el) => el.remove());
+  const data = SCENE && SCENE[node];
+  if (!data) return;
+  Object.keys(data.hotspots).forEach((key) => {
+    const meta = key==="door" && node==="chart_room" ? HOT.ladder : HOT[key];
+    if (!meta) return;
+    const el = document.createElement("div");
+    el.className = "hot" + (meta.walk ? " walk" : "");
+    el.dataset.key = key;
+    el.innerHTML = `<span class="dot"></span>${meta.label}`;
+    el.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (meta.walk) return goTo(meta.act.to);
+      act(meta.act);
+    });
+    $("view").appendChild(el);
+  });
+  layoutMarkers();
+}
+
+async function switchPano(place){
+  node = place;
+  const img = $("pano");
+  await new Promise((resolve) => {
+    img.onload=()=>{ $("pano-layer").style.backgroundImage='url("'+img.src+'")'; resolve(); };
+    img.onerror=()=>{ $("pano-layer").style.backgroundImage="none"; $("objects").hidden=false; toast("全景图暂时无法加载，可使用物件列表继续。"); resolve(); };
+    img.src = "scene/renders/pano_"+place+".jpg";
+  });
+  const start = START[place] || {yaw: 0, pitch: -2};
+  const light = SCENE && SCENE[place] && SCENE[place].hotspots.light;
+  yaw = light ? light.yaw - (window.innerWidth>900?2:13) : start.yaw;
+  pitch = light ? light.pitch - 9 : start.pitch;
+  applyView();
+  buildHotspots();
+}
+
+// ---------------------------------------------------------------- controls
+$("view").addEventListener("pointerdown", (event) => {
+  if (event.target.closest(".hot")) return;
+  dragging = true; moved = 0; lastX = event.clientX; lastY = event.clientY;
+  $("view").classList.add("dragging");
+  $("view").setPointerCapture(event.pointerId);
+});
+$("view").addEventListener("pointermove", (event) => {
+  if (!dragging) return;
+  const dx = event.clientX - lastX, dy = event.clientY - lastY;
+  lastX = event.clientX; lastY = event.clientY;
+  moved += Math.abs(dx) + Math.abs(dy);
+  const {ppd} = panoSize();
+  yaw = yaw - dx / ppd;
+  if (yaw > 180) yaw -= 360;
+  if (yaw < -180) yaw += 360;
+  pitch = pitch + dy / ppd;
+  applyView();
+});
+$("view").addEventListener("pointerup", (event) => {
+  dragging = false;
+  $("view").classList.remove("dragging");
+});
+$("view").addEventListener("wheel", (event) => {
+  event.preventDefault();
+  fov = Math.max(38, Math.min(96, fov + (event.deltaY > 0 ? 4 : -4)));
+  applyView();
+}, {passive:false});
+document.addEventListener("keydown", (event) => {
+  if(event.isComposing || (event.target.tagName==="INPUT" && event.key!=="Enter"))return;
+  const {ppd} = panoSize();
+  if (event.key === "ArrowLeft" || event.key === "a") { yaw -= 20 / ppd * 6; applyView(); }
+  if (event.key === "ArrowRight" || event.key === "d") { yaw += 20 / ppd * 6; applyView(); }
+  if (event.key === "ArrowUp" || event.key === "w") { pitch += 8; applyView(); }
+  if (event.key === "ArrowDown" || event.key === "s") { pitch -= 8; applyView(); }
+  if (event.key === "Enter" && event.target.id === "saytext") { $("saybtn").click(); }
+  if (event.key === "Enter" && event.target.id === "logtext") { $("logbtn").click(); }
+});
+window.addEventListener("resize", () => applyView());
+
+// ---------------------------------------------------------------- API
+
+
+function toast(message){
+  const el = $("toast");
+  el.textContent = message;
+  el.classList.add("on");
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.remove("on"), 4200);
+}
+
+async function act(payload){
+  if(moving && payload.action!=="walk")return;
+  const {status, data} = await api("/api/act", payload);
+  if (status === 409) { toast((data.fixture_miss ? "离线模式：" : "世界没有允许：") + (data.message || "")); return; }
+  if (status !== 200) { toast("出错了：" + ((data.error && data.error.message) || status)); return; }
+  S = data.state;
+  renderHud();
+  if (S.place !== node) await switchPano(S.place);
+  if (data.events) data.events.forEach(pushEvent);
+  fireNewRockets();
+  if (S.ended) showEnding();
+}
+
+function pushEvent(event){
+  transcript.push(event);
+  if (event.kind === "stone" || event.kind === "master" || event.kind === "player") {
+    // the scene is the record; the panel keeps the last words only
+  }
+}
+
+async function goTo(place){
+  if (moving) return;
+  moving=true;
+  try { await act({action:"walk",to:place}); } finally { moving=false; }
+}
+let moving=false;
+
+// ---------------------------------------------------------------- rockets
+function fireNewRockets(){
+  if (!S) return;
+  const total = S.rockets || 0;
+  if (total <= lastRockets) { lastRockets = total; return; }
+  const data = SCENE && SCENE[node];
+  if (!data || !data.hotspots.light) { lastRockets = total; return; }
+  const base = data.hotspots.light;
+  for (let i = lastRockets + 1; i <= total; i++) {
+    const jitter = (Math.random() - 0.5) * 9;
+    const start = screenOf(base.yaw + jitter, base.pitch - 4);
+    const el = document.createElement("div");
+    el.className = "rocket";
+    el.style.left = start.x + "px";
+    el.style.top = (start.y + 40) + "px";
+    el.style.opacity = "0";
+    $("view").appendChild(el);
+    requestAnimationFrame(() => {
+      el.style.opacity = "1";
+      el.style.top = (start.y - 70) + "px";
+    });
+    setTimeout(() => { el.style.opacity = "0"; }, 900);
+    setTimeout(() => el.remove(), 2400);
+  }
+  lastRockets = total;
+}
+
+// ---------------------------------------------------------------- HUD
+function renderHud(){
+  if (!S) return;
+  $("clock").textContent = S.clock;
+  $("resetEnd").hidden=!S.ended;
+  $("where").textContent = PLACE_LABEL[S.place] || S.place;
+  layoutMarkers();
+  $("loc").textContent=PLACE_LABEL[S.place]+" · 前往";
+  $("walks").innerHTML=S.can_walk.map(p=>'<button data-walk="'+p+'">'+PLACE_LABEL[p]+'</button>').join("");
+  $("objects").innerHTML=S.objects.map(k=>'<button data-look="'+k+'">'+HOT[k].label+'</button>').join("");
+  $("stone").hidden=!S.stone;
+  if(S.stone && $("stone-say").textContent!==S.stone.say || S.sent_below && !S.reported_to_master && !S.notice){ $("panel").scrollTop=0; if(S.sent_below)S.notice=true; }
+  $("saytext").parentElement.style.display=S.options.length?"flex":"none";
+  $("saytext").value="";
+  document.querySelector('[data-act="morse"]').disabled=S.place!=="bridge";
+  $("hint").textContent=S.sent_below&&!S.reported_to_master?"二副已派你去报告。进入海图室，点击「向船长报告」。":"拖动转身，点击标签观察，或用底部的物件列表。已录制的问句会随值班进度变化。";
+  const badge = $("mode");
+  if (S.mode === "deepseek") { badge.textContent = "真调用 · " + S.model; badge.className = "badge live"; }
+  else { badge.textContent = "对话重放"; badge.className = "badge rec"; }
+
+  const st = S.stone || {};
+  $("stone-say").textContent = st.say || "—";
+  $("stone-zh").textContent = st.zh || "";
+  $("stone-why").textContent = st.why ? "他的理由（模型自述，不是史料）：" + st.why : "";
+  const warn = [];
+  if (st.flags && st.flags.includes("hindsight")) warn.push("模型说出了 1912 年不可能知道的事，已标出（不当作史实）。");
+  if (st.refusal) warn.push("世界没有让这件事发生：" + st.refusal);
+  $("stone-warn").textContent = warn.join(" ");
+  $("actsrc").textContent = st.source ? "（" + st.source + "）" : "";
+
+  $("logcount").textContent = (S.log || []).length + " / " + S.log_max;
+  $("loglines").innerHTML = (S.log || []).map((entry, index) =>
+    `<li>${entry.time} ${escapeHtml(entry.text)}<button class="x" data-cross="${index+1}">划掉</button></li>`
+  ).join("") || "<li style='list-style:none;margin-left:-18px;color:#6d7b7e'>还没有一行。</li>";
+
+  const recent = (S.events || []).filter((e) => e.kind !== "stone" && e.kind !== "master")
+    .slice(-3);
+  $("here-lines").innerHTML = recent.length
+    ? recent.map((e) => `<div><span style="color:#c8a45c;font-family:Consolas,monospace">${e.time}</span> ${escapeHtml(e.text)}</div>`).join("")
+    : "<div style='color:#6d7b7e'>零点十五分。船停在冰区里，二副在桥楼上。</div>";
+
+  $("suggest").innerHTML = S.options.map(q=>q.question).map((line) =>
+    `<button data-suggest="${escapeAttr(line)}">${escapeHtml(line)}</button>`).join("");
+  $("reportbtn").style.display =
+    (S.place === "chart_room" && S.sent_below && !S.reported_to_master) ? "" : "none";
+  $("saybtn").disabled = S.place !== "bridge" || S.ended;
+  $("logbtn").disabled = (S.log || []).length >= S.log_max || S.ended;
+
+  const spend = S.spend || {calls:0, usd:0, in:0, out:0};
+  $("footmode").textContent = S.mode === "deepseek" ? "模型 " + S.model : "无模型（重放）";
+  $("spend").textContent = `${spend.calls} 次调用 · ${spend.in}/${spend.out} tok · $${(spend.usd||0).toFixed(5)}`;
+  $("turns").textContent = `${S.turns} 个动作 · 被拒绝 ${S.refusals} 次`;
+}
+
+function shrink(text, n){ return text.length > n ? text.slice(0, n) + "…" : text; }
+function escapeHtml(text){ return String(text == null ? "" : text).replace(/[&<>"]/g,
+  (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function escapeAttr(text){ return escapeHtml(text).replace(/"/g, "&quot;"); }
+
+document.addEventListener("click", (event) => {
+  const target = event.target.closest("button");
+  if (!target || moving) return;
+  if(target.id==="toggle"){
+    $("panel").hidden=!$("panel").hidden;
+    target.textContent=$("panel").hidden?"展开面板":"收起面板";
+    target.setAttribute("aria-expanded",String(!$("panel").hidden));return;
+  }
+  if(target.dataset.walk)return goTo(target.dataset.walk);
+  if(target.dataset.look)return act({action:"look",target:target.dataset.look});
+  if (target.dataset.cross) return act({action:"cross", line:target.dataset.cross});
+  if (target.dataset.suggest) { $("saytext").value = target.dataset.suggest; $("saytext").focus(); return; }
+  if (target.dataset.act === "morse") return act({action:"morse", text:"Californian"});
+  if (target.dataset.act === "wait") return act({action:"wait"});
+  if (target.id === "saybtn") {
+    const text = $("saytext").value.trim();
+    if (!text) return;
+    $("saytext").value = "";
+    return act({action:"say", text});
+  }
+  if (target.id === "logbtn") {
+    const text = $("logtext").value.trim();
+    if (!text) return;
+    $("logtext").value = "";
+    return act({action:"write", text});
+  }
+  if (target.id === "reportbtn") return act({action:"report"});
+  if (target.id === "reset") return resetGame();
+  if (target.id === "textlink") { $("objects").hidden=!$("objects").hidden; $("panel").hidden=false; $("panel").scrollTop=0;
+    $("toggle").textContent="收起面板"; $("toggle").setAttribute("aria-expanded","true");
+    target.textContent=$("objects").hidden?"物件列表":"收起列表"; return; }
+  if (target.id === "again") { $("ending").style.display = "none"; return resetGame(); }
+  if (target.id === "resetEnd")return showEnding();
+  if (target.id === "close") { $("ending").style.display = "none"; return; }
+});
+
+async function resetGame(){
+  const {data} = await api("/api/reset", {});
+  S = data.state; transcript = []; $("logtext").value=""; $("panel").scrollTop=0;
+  lastRockets = 0;
+  $("ending").style.display = "none";
+  await switchPano(S.place);
+  renderHud();
+}
+
+// ---------------------------------------------------------------- ending
+async function showEnding(){
+  const {data} = await api("/api/ending");
+  const facts = data.facts || {};
+  const q = (key, label) => {
+    const fact = facts[key];
+    if (!fact) return "";
+    const file=fact.source==="report"?"british-inquiry-1912-loss-of-steamship-titanic.txt":"beesley-1912-loss-of-ss-titanic.txt";
+    const href="https://github.com/Luciaris7/dhg508-work/blob/main/week3&4/sources/raw/"+file+"#"+fact.locator;
+    return `<div class="card2"><h3 style="font-size:13px;color:#e9e4d8;margin:0 0 4px">${label}</h3>
+      <p class="q">${escapeHtml(fact.text)}</p>
+      <div class="src"><a href="${href}" target="_blank" rel="noopener">核对原文 · ${fact.source} · ${fact.locator}</a></div></div>`;
+  };
+  const scrap = (data.scrap || []).map((e) => `<li>${e.time} ${escapeHtml(e.text)}</li>`).join("");
+  const fair = (data.fair || []).map((e) => `<li>${e.time} ${escapeHtml(e.text)}</li>`).join("");
+  const lost = (data.lost || []).map((e) => `<li>${e.time} ${escapeHtml(e.text)}</li>`).join("");
+  $("ending").innerHTML = `
+    <div style="max-width:960px;margin:0 auto">
+      <h1 style="color:#c8a45c;font-size:21px;letter-spacing:.06em">02:20 — 值班结束</h1>
+      <p class="big">此时沉没的是 Titanic。下方把你的记录与事后调查并排展示。抄录规则是模拟假设，含数字、方向标记或冰、风字样的记录会被保留。英文为史料摘要，点击行号可核对原文。</p>
+      <h2>1 · 你的值班簿</h2>
+      <div class="card2"><ul>${scrap || "<li>空白的。</li>"}</ul></div>
+      <div class="grid">
+        <div class="card2"><h3 style="font-size:13px">抄进航海日志的（推断）</h3><ul>${fair || "<li>没有。</li>"}</ul></div>
+        <div class="card2"><h3 style="font-size:13px">没有抄进去的（推断）</h3><ul>${lost || "<li>没有。</li>"}</ul></div>
+      </div>
+      <h2>2 · 法庭听到的</h2>
+      <div class="grid">
+        ${q("stone.rockets.five","Stone 在 1.10 的报告")}
+        ${q("master.company","船长的回答")}
+        ${q("master.morsing","船长的指示")}
+        ${q("stone.send","Stone 叫学徒下去时说的话")}
+        ${q("master.205","船长在两点零五分问的")}
+        ${q("stone.queer","Stone 说过的话")}
+        ${q("stone.fornothing","Stone 承认可能说过的话")}
+        ${q("court.discrepancy","三份证词对不上")}
+      </div>
+      <h2>3 · 判决</h2>
+      <div class="grid">
+        ${q("court.rockets","那八枚是什么")}
+        ${q("court.number","数量")}
+        ${q("court.distance","距离")}
+        ${q("court.ice","能不能过去")}
+        ${q("court.saved","代价")}
+      </div>
+      <h2>4 · 同一批火箭，在另一条船上</h2>
+      <div class="grid">
+        ${q("beesley.rockets","从沉船上看见的")}
+        ${q("beesley.fishing","1912 年一个真实的反对理由")}
+      </div>
+      <h2>5 · 这一局</h2>
+      <p>你看见 ${data.seen_rockets} 枚火箭（船上共 ${data.rockets} 枚）；
+      你${data.reported ? "在 "+data.reportTime+" 向船长报告了" : "没有下去报告"}；
+      你写了 ${(data.scrap||[]).length} 行；一共 ${data.turns} 个动作。</p>
+      ${data.divergence ? `<p class="src">这一局偏离记录的地方：${escapeHtml(data.divergence)}</p>` : ""}
+      <h2>6 · 这一小时教了什么</h2>
+      <p class="big">电影让你同时看见两边，所以「他应该过去」是廉价的。在这里，你只有桥楼上一个人
+      能看到的东西：一盏桅灯、八枚白火箭、一句「继续用莫尔斯灯叫」、一个睡在海图室里的船长。</p>
+      <p class="big">而值班簿告诉你第二件事：记录是抄出来的。你写下的不一定被抄，
+      被抄的不一定被听见，被听见的三个人说法还互相矛盾。</p>
+      <p style="margin-top:22px"><button id="again">再走一次中班</button>
+      <button id="close">回看全景</button></p>
+    </div>`;
+  $("ending").style.display = "block"; $("ending").scrollTop=0;
+}
+
+// ---------------------------------------------------------------- boot
+(async function start(){
+  const state = await api("/api/state");
+  const scene = await api("/api/scene");
+  if (state.status !== 200 || !scene.data) {
+    $("loading").innerHTML = "拿不到场景数据。<br>看控制台的报错，或改用 <b>/text</b> 文字版。";
+    return;
+  }
+  S = state.data;
+  SCENE = scene.data;
+  lastRockets = S.rockets || 0;
+  await switchPano(S.place);
+  renderHud();
+  $("loading").style.display = "none";
+  if (S.ended) showEnding();
+})();
+</script>
+</body>
+</html>
